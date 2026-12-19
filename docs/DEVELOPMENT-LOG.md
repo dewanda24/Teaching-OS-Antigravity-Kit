@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P3-T4 & P3-T7 API dan UI CRUD Versi Kurikulum, CP, dan Referensi Kurikulum
+- Dikerjakan: Membuat seluruh route handler API untuk versi kurikulum (`/api/curriculum/versions`), CP (`/api/curriculum/versions/[id]/outcomes`, `/api/outcomes/[id]`), dan referensi (`/api/curriculum/versions/[id]/references`, `/api/curriculum/references/[id]`) dengan proteksi data resmi read-only (`403 FORBIDDEN`) dan konflik CP yang masih dipakai TP (`409 CONFLICT`), serta halaman `/curriculum` (`CurriculumHubClient`).
+- File utama yang diubah: `src/lib/curriculum-error.ts`, `src/app/api/curriculum/**`, `src/app/api/outcomes/[id]/route.ts`, `src/modules/curriculum-hub/components/curriculum-hub-client.tsx`, `src/app/(dashboard)/curriculum/page.tsx`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): Tidak ada (memakai `0004_curriculum.sql`).
+- Keputusan yang diambil / perlu diambil: Guru dapat menambahkan referensi pribadi pada versi kurikulum resmi tanpa bisa mengubah/menghapus referensi resmi (`created_by is null`).
+- Belum selesai / utang teknis: CRUD TP (`P3-T5`/`P3-T6`), ATP (`P3-T8`), dan suite test (`P3-T9`).
+- Hasil lint / typecheck / test: `npm run lint` lolos; `npm run typecheck` lolos.
+
 ## 2026-12-19 — P3-T3 Integrasi kurikulum acuan di proyek dan fondasi Curriculum Service
 - Dikerjakan: Membuat skema Zod Curriculum Hub (`src/schemas/curriculum.ts`) & service lengkap (`src/services/curriculum/curriculum.service.ts`), menambahkan `curriculum_version_id` pada skema/service/form proyek (`ProjectForm`, `/projects/new`, `/projects/[id]`), mengaktifkan tautan `Curriculum Hub` (`/curriculum`) di sidebar `DashboardShell` serta menambahkan `/curriculum` pada `PROTECTED_PREFIXES` di `route-guard.ts`.
 - File utama yang diubah: `src/schemas/curriculum.ts`, `src/services/curriculum/curriculum.service.ts`, `src/schemas/project.ts`, `src/services/projects/project.service.ts`, `src/modules/foundation/components/project-form.tsx`, `src/app/(dashboard)/projects/{new/page,[id]/page}.tsx`, `src/components/layout/dashboard-shell.tsx`, `src/services/supabase/route-guard.ts`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
