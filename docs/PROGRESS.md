@@ -5,7 +5,7 @@ Hanya SATU task yang boleh berstatus `IN PROGRESS` dalam satu waktu.
 
 Status: `TODO` · `IN PROGRESS` · `REVIEW` · `DONE` · `BLOCKED`
 
-**Task aktif saat ini:** P5-T1
+**Task aktif saat ini:** P6-T1
 
 Urutan phase mengikuti docs/ARCHITECTURE.md bagian 9. Jangan melompati phase.
 Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
@@ -55,15 +55,15 @@ Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
 
 ## Phase 5 — AI Integration
 Prasyarat: Phase 1–4 DONE. Baca docs/AI-GUIDELINES.md. Konfirmasi provider ke pemilik (default usulan: Anthropic, ARCHITECTURE D6).
-- [ ] **P5-T1** `TODO` Interface `AIProvider` + satu implementasi provider (env `AI_PROVIDER`, `AI_MODEL`, `AI_API_KEY`)
-- [ ] **P5-T2** `TODO` Migration `ai_generations` + `ai_usage_daily` + RLS; rate limit harian
-- [ ] **P5-T3** `TODO` Prompt builder + prompt version
-- [ ] **P5-T4** `TODO` Schema output Zod + validator
-- [ ] **P5-T5** `TODO` `POST /api/ai/generate-module` (auth, ownership, rate limit, hasil = draft)
-- [ ] **P5-T6** `TODO` UI generate per section, preview draft, approve / edit / reject
-- [ ] **P5-T7** `TODO` Regenerate satu section, riwayat generasi
-- [ ] **P5-T8** `TODO` Penanganan gagal/timeout, test validasi output AI
-- [ ] **P5-T9** `TODO` Validator pedagogis (AI-GUIDELINES §5) + fixture golden case "Variabel" di `tests/fixtures/`
+- [x] **P5-T1** `DONE` Interface `AIProvider` + satu implementasi provider (`GeminiAIProvider`, env `AI_PROVIDER=gemini`, `AI_MODEL`, `AI_API_KEY`)
+- [x] **P5-T2** `DONE` Migration `ai_generations` + `ai_usage_daily` + RLS; rate limit harian atomik
+- [x] **P5-T3** `DONE` Prompt builder + prompt version
+- [x] **P5-T4** `DONE` Schema output Zod + validator
+- [x] **P5-T5** `DONE` `POST /api/ai/generate-module` (auth, ownership, rate limit, hasil = draft)
+- [x] **P5-T6** `DONE` UI generate per section, preview draft, approve / edit / reject
+- [x] **P5-T7** `DONE` Regenerate satu section, riwayat generasi
+- [x] **P5-T8** `DONE` Penanganan gagal/timeout, test validasi output AI
+- [x] **P5-T9** `DONE` Validator pedagogis (AI-GUIDELINES §5) + fixture golden case "Variabel" di `tests/fixtures/`
 
 ## Phase 6 — Learning Designer
 - [ ] **P6-T1** `TODO` Migration `activities`, `activity_objectives` + RLS

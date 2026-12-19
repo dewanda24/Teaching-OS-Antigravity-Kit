@@ -22,9 +22,14 @@ export interface MockDbTables {
   learning_pathway_items?: Row[];
   activity_objectives?: Row[];
   assessment_objectives?: Row[];
+  ai_generations?: Row[];
+  ai_usage_daily?: Row[];
 }
 
-export function createMockSupabaseClient(initial: MockDbTables): {
+export function createMockSupabaseClient(
+  initial: MockDbTables,
+  options?: { currentUserId?: string }
+): {
   supabase: SupabaseClient;
   tables: MockDbTables;
 } {
@@ -61,6 +66,12 @@ export function createMockSupabaseClient(initial: MockDbTables): {
       : undefined,
     assessment_objectives: initial.assessment_objectives
       ? [...initial.assessment_objectives]
+      : undefined,
+    ai_generations: initial.ai_generations
+      ? [...initial.ai_generations]
+      : undefined,
+    ai_usage_daily: initial.ai_usage_daily
+      ? [...initial.ai_usage_daily]
       : undefined,
   };
 
@@ -260,6 +271,60 @@ export function createMockSupabaseClient(initial: MockDbTables): {
   const supabase = {
     from(tableName: keyof MockDbTables) {
       return createBuilder(tableName);
+    },
+    async rpc(fnName: string, args?: Record<string, unknown>) {
+      if (fnName === "increment_ai_usage_if_allowed") {
+        const limit = Number(args?.p_limit ?? 0);
+        const userId = options?.currentUserId ?? "mock-user";
+        const usageTable = (tables.ai_usage_daily ??= []);
+        const today = new Date().toISOString().slice(0, 10);
+        let row = usageTable.find(
+          (r) => r.user_id === userId && r.usage_date === today
+        );
+        if (!row) {
+          row = {
+            user_id: userId,
+            usage_date: today,
+            request_count: 0,
+            token_count: 0,
+          };
+          usageTable.push(row);
+        }
+        const current = Number(row.request_count ?? 0);
+        if (limit <= 0 || current >= limit) {
+          return {
+            data: [{ allowed: false, current_count: current, daily_limit: limit }],
+            error: null,
+          };
+        }
+        row.request_count = current + 1;
+        return {
+          data: [
+            {
+              allowed: true,
+              current_count: current + 1,
+              daily_limit: limit,
+            },
+          ],
+          error: null,
+        };
+      }
+
+      if (fnName === "add_ai_token_usage") {
+        const tokens = Number(args?.p_tokens ?? 0);
+        const userId = options?.currentUserId ?? "mock-user";
+        const usageTable = (tables.ai_usage_daily ??= []);
+        const today = new Date().toISOString().slice(0, 10);
+        const row = usageTable.find(
+          (r) => r.user_id === userId && r.usage_date === today
+        );
+        if (row && tokens > 0) {
+          row.token_count = Number(row.token_count ?? 0) + tokens;
+        }
+        return { data: null, error: null };
+      }
+
+      return { data: null, error: { code: "42883", message: `Unknown rpc ${fnName}` } };
     },
   } as unknown as SupabaseClient;
 
