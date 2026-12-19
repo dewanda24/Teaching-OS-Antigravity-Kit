@@ -5,7 +5,7 @@ Hanya SATU task yang boleh berstatus `IN PROGRESS` dalam satu waktu.
 
 Status: `TODO` · `IN PROGRESS` · `REVIEW` · `DONE` · `BLOCKED`
 
-**Task aktif saat ini:** P1-T1
+**Task aktif saat ini:** P1-T2
 
 Urutan phase mengikuti docs/ARCHITECTURE.md bagian 9. Jangan melompati phase.
 Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
@@ -13,7 +13,7 @@ Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
 ---
 
 ## Phase 1 — Project Setup
-- [ ] **P1-T1** `TODO` Inisialisasi Next.js (App Router, TypeScript, Tailwind), `src/` directory, ESLint
+- [x] **P1-T1** `DONE` Inisialisasi Next.js (App Router, TypeScript, Tailwind), `src/` directory, ESLint
 - [ ] **P1-T2** `TODO` Pasang shadcn/ui, font Inter, token warna dari PRD 13.2 (Primary #4338CA dst.)
 - [ ] **P1-T3** `TODO` `.env.example`, `.gitignore`, README dasar, script `lint`, `typecheck`, `test`
 - [ ] **P1-T4** `TODO` Setup test runner (mis. Vitest) dengan satu test contoh
