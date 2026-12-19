@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P2-T6 Halaman profil pengguna dan API GET/PATCH /api/profile
+- Dikerjakan: Membuat skema Zod profil (`src/schemas/profile.ts`), service profil (`src/services/profiles/profile.service.ts`), route handler `GET/PATCH /api/profile` dengan urutan auth → validasi Zod → service milik `user.id`, serta UI halaman `/settings` lengkap dengan identitas pendidik dan sekolah.
+- File utama yang diubah: `src/schemas/profile.ts`, `src/services/profiles/profile.service.ts`, `src/app/api/profile/route.ts`, `src/modules/foundation/components/profile-form.tsx`, `src/app/(dashboard)/settings/page.tsx`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): Tidak ada (memakai tabel `profiles` dari `0002_profiles.sql`).
+- Keputusan yang diambil / perlu diambil: Unggah logo sekolah (`school_logo_path`) ditunda ke Phase 9 (`P9-T4`) saat bucket Storage dibuat sesuai `DATABASE.md`.
+- Belum selesai / utang teknis: Pengujian live simpan profil setelah database `sagaya_exam` aktif.
+- Hasil lint / typecheck / test: `npm run lint` lolos; `npm run typecheck` lolos.
+
 ## 2026-12-19 — P2-T5 Layout dashboard dan navigasi responsif
 - Dikerjakan: Membuat `DashboardShell` dengan sidebar desktop & drawer mobile, navigasi aktif (`Dashboard`, `Proyek Saya`, `Pengaturan`), daftar modul mendatang berlabel "Segera hadir" non-interaktif, tombol logout terhubung ke `/api/auth/logout`, `DashboardLayout` dengan cek sesi server (defense-in-depth), `loading.tsx`, dan halaman `/dashboard` lengkap dengan state kosong/error.
 - File utama yang diubah: `src/components/layout/dashboard-shell.tsx`, `src/app/(dashboard)/layout.tsx`, `src/app/(dashboard)/loading.tsx`, `src/app/(dashboard)/dashboard/page.tsx`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
