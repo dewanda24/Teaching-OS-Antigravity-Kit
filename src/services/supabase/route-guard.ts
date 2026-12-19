@@ -2,6 +2,7 @@ const PROTECTED_PREFIXES = [
   "/dashboard",
   "/projects",
   "/curriculum",
+  "/modules",
   "/settings",
 ] as const;
 const AUTH_ONLY_PATHS = ["/login", "/register", "/forgot-password"] as const;

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, BookOpen } from "lucide-react";
+import { ArrowLeft, BookOpen, FileText } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PROJECT_STATUS_LABELS } from "@/lib/constants/learning";
@@ -78,12 +78,20 @@ export default async function ProjectDetailPage({
           </p>
         </div>
 
-        <Button asChild variant="secondary">
-          <Link href={`/projects/${project.id}/curriculum`}>
-            <BookOpen aria-hidden="true" />
-            Kelola TP &amp; ATP
-          </Link>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild variant="outline">
+            <Link href={`/projects/${project.id}/curriculum`}>
+              <BookOpen aria-hidden="true" />
+              Kelola TP &amp; ATP
+            </Link>
+          </Button>
+          <Button asChild variant="secondary">
+            <Link href={`/projects/${project.id}/modules`}>
+              <FileText aria-hidden="true" />
+              Kelola Modul Ajar
+            </Link>
+          </Button>
+        </div>
       </div>
 
       <ProjectForm

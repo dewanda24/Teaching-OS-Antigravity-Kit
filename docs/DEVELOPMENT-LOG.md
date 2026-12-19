@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P4-T4 s/d P4-T7 UI Module Builder 3 panel, editor TipTap & terstruktur, autosave If-Match, duplikasi, dan riwayat versi
+- Dikerjakan: Membangun `TiptapSectionEditor` (StarterKit + Placeholder, toolbar format teks & blok kode), `StructuredSectionEditor` (Informasi Umum, 8 Dimensi Profil Lulusan, Pertanyaan Pemantik, dan Referensi terintegrasi `curriculum_references`), `ModuleBuilderWorkspace` 3 panel lengkap dengan autosave debounce 2 detik + indikator status + penanganan konflik `409 CONFLICT` (`If-Match`), dialog Simpan Versi & Riwayat Versi, tombol Duplikasi, halaman `/modules`, `/modules/[id]`, dan `/projects/[id]/modules`, serta mengaktifkan menu **Module Builder** di sidebar dan proteksi `/modules` di `route-guard.ts`.
+- File utama yang diubah: `src/modules/module-builder/components/{tiptap-section-editor,structured-section-editor,module-builder-workspace,project-modules-client}.tsx`, `src/app/(dashboard)/modules/{page,[id]/page}.tsx`, `src/app/(dashboard)/projects/[id]/modules/page.tsx`, `src/app/(dashboard)/projects/[id]/page.tsx`, `src/components/layout/dashboard-shell.tsx`, `src/services/supabase/route-guard.ts`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): Tidak ada (memakai `0006_modules.sql`).
+- Keputusan yang diambil / perlu diambil: Panel kanan Module Builder menampilkan placeholder AI Assistant berlabel "Segera hadir" (Phase 5) bersama daftar TP proyek nyata agar langsung berguna untuk guru.
+- Belum selesai / utang teknis: Suite test Phase 4 (`P4-T8`).
+- Hasil lint / typecheck / test: `npm run lint` lolos; `npm run typecheck` lolos.
+
 ## 2026-12-19 — P4-T3 API Module Builder (buat modul 12 section, update section If-Match, duplikasi, snapshot versi)
 - Dikerjakan: Membuat seluruh 6 route handler API Module Builder (`/api/projects/[id]/modules`, `/api/modules/[id]`, `/api/modules/[id]/sections`, `/api/sections/[id]` dengan header `If-Match: <updated_at>` → `409 CONFLICT`, `/api/modules/[id]/duplicate`, dan `/api/modules/[id]/versions`).
 - File utama yang diubah: `src/app/api/projects/[id]/modules/route.ts`, `src/app/api/modules/[id]/route.ts`, `src/app/api/modules/[id]/sections/route.ts`, `src/app/api/sections/[id]/route.ts`, `src/app/api/modules/[id]/duplicate/route.ts`, `src/app/api/modules/[id]/versions/route.ts`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.

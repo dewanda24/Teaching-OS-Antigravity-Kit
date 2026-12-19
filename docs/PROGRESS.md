@@ -5,7 +5,7 @@ Hanya SATU task yang boleh berstatus `IN PROGRESS` dalam satu waktu.
 
 Status: `TODO` · `IN PROGRESS` · `REVIEW` · `DONE` · `BLOCKED`
 
-**Task aktif saat ini:** P4-T4
+**Task aktif saat ini:** P4-T8
 
 Urutan phase mengikuti docs/ARCHITECTURE.md bagian 9. Jangan melompati phase.
 Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
@@ -47,10 +47,10 @@ Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
 - [x] **P4-T1** `DONE` Migration `modules`, `module_sections`, `module_versions` + RLS
 - [x] **P4-T2** `DONE` Schema Zod untuk 12 `section_type` (format tiptap vs structured, lihat DATABASE.md)
 - [x] **P4-T3** `DONE` Buat modul (section standar dibuat otomatis) + daftar modul per proyek
-- [ ] **P4-T4** `TODO` Layout Module Builder 3 panel (kiri navigasi, tengah editor, kanan placeholder AI)
-- [ ] **P4-T5** `TODO` Editor TipTap per section, simpan manual
-- [ ] **P4-T6** `TODO` Autosave + indikator status simpan + deteksi konflik (`If-Match`)
-- [ ] **P4-T7** `TODO` Duplikasi modul, "Simpan versi" (snapshot ke `module_versions`), lihat riwayat versi
+- [x] **P4-T4** `DONE` Layout Module Builder 3 panel (kiri navigasi, tengah editor, kanan placeholder AI)
+- [x] **P4-T5** `DONE` Editor TipTap per section, simpan manual
+- [x] **P4-T6** `DONE` Autosave + indikator status simpan + deteksi konflik (`If-Match`)
+- [x] **P4-T7** `DONE` Duplikasi modul, "Simpan versi" (snapshot ke `module_versions`), lihat riwayat versi
 - [ ] **P4-T8** `TODO` Test pembuatan modul dan update section
 
 ## Phase 5 — AI Integration
