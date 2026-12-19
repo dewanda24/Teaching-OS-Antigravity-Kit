@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P2-T7 Migration tabel projects, fungsi owns_project, dan RLS soft delete
+- Dikerjakan: Membuat `supabase/migrations/0003_projects.sql` berisi tabel `public.projects` (tanpa `curriculum_version_id` yang masuk Phase 3 `0004_curriculum`), indeks `(user_id, deleted_at, updated_at desc)`, trigger `set_updated_at`, fungsi `public.owns_project(uuid)`, serta policy RLS terpisah `SELECT`, `INSERT`, dan `UPDATE` (mengizinkan soft delete `deleted_at = now()` tanpa hard delete dari aplikasi).
+- File utama yang diubah: `supabase/migrations/0003_projects.sql`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): `0003_projects.sql` (ditulis di repo; belum dijalankan ke remote Supabase karena `sagaya_exam` masih `INACTIVE`).
+- Keputusan yang diambil / perlu diambil: Menunggu restore `sagaya_exam` dan persetujuan pemilik sebelum menjalankan migration `0001`–`0003`.
+- Belum selesai / utang teknis: Menjalankan `0003_projects.sql` ke Supabase setelah proyek aktif.
+- Hasil lint / typecheck / test: Tidak ada perubahan kode TS; suite tetap hijau.
+
 ## 2026-12-19 — P2-T6 Halaman profil pengguna dan API GET/PATCH /api/profile
 - Dikerjakan: Membuat skema Zod profil (`src/schemas/profile.ts`), service profil (`src/services/profiles/profile.service.ts`), route handler `GET/PATCH /api/profile` dengan urutan auth → validasi Zod → service milik `user.id`, serta UI halaman `/settings` lengkap dengan identitas pendidik dan sekolah.
 - File utama yang diubah: `src/schemas/profile.ts`, `src/services/profiles/profile.service.ts`, `src/app/api/profile/route.ts`, `src/modules/foundation/components/profile-form.tsx`, `src/app/(dashboard)/settings/page.tsx`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.

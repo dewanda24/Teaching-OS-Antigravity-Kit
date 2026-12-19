@@ -5,7 +5,7 @@ Hanya SATU task yang boleh berstatus `IN PROGRESS` dalam satu waktu.
 
 Status: `TODO` · `IN PROGRESS` · `REVIEW` · `DONE` · `BLOCKED`
 
-**Task aktif saat ini:** P2-T7
+**Task aktif saat ini:** P2-T8
 
 Urutan phase mengikuti docs/ARCHITECTURE.md bagian 9. Jangan melompati phase.
 Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
@@ -26,7 +26,7 @@ Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
 - [x] **P2-T4** `DONE` Middleware/proteksi route dashboard dan session handling
 - [x] **P2-T5** `DONE` Layout dashboard + navigasi (modul belum tersedia disembunyikan / "segera hadir")
 - [x] **P2-T6** `DONE` Halaman profil pengguna
-- [ ] **P2-T7** `TODO` Migration `projects` (kolom lengkap sesuai DATABASE.md, soft delete) + RLS
+- [x] **P2-T7** `DONE` Migration `projects` (kolom lengkap sesuai DATABASE.md, soft delete) + RLS
 - [ ] **P2-T8** `TODO` API + UI project: create, list, detail, update
 - [ ] **P2-T9** `TODO` Delete project dengan konfirmasi dan cek dependensi
 - [ ] **P2-T10** `TODO` Test: auth, project CRUD, ownership isolation (user A tidak bisa akses data user B)
