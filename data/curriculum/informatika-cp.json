@@ -1,0 +1,78 @@
+{
+  "_README": "Data resmi dari berkas yang diberikan pemilik. Teks 'description' disalin persis dari sumber (diverifikasi otomatis). JANGAN diubah/diparafrasekan. Perubahan hanya oleh pemilik berdasarkan dokumen sumber.",
+  "curriculum_version": {
+    "name": "Capaian Pembelajaran Mata Pelajaran Informatika",
+    "version": "TODO_PEMILIK",
+    "effective_year": null,
+    "source_name": "TODO_PEMILIK: isi nomor dan judul keputusan/regulasi resmi (tidak tertera di berkas yang diberikan)",
+    "source_url": "TODO_PEMILIK",
+    "source_file": "9._INFORMATIKA.pdf (10 halaman, dimulai dari bagian XI. Capaian Pembelajaran Informatika)",
+    "created_by": null
+  },
+  "learning_outcomes": [
+    {
+      "phase": "D",
+      "element": "Berpikir Komputasional",
+      "code": "1.1",
+      "description": "Menerapkan berpikir komputasional untuk problem dalam kehidupan sehari-hari maupun dalam menghadapi masalah komputasi; memahami konsep himpunan data terstruktur dalam kehidupan sehari-hari; memahami konsep lembar kerja pengolah data; menerapkan berpikir komputasional dalam menyelesaikan persoalan yang mengandung himpunan data berstruktur sederhana dengan volume kecil; serta menuliskan sekumpulan instruksi dengan menggunakan sekumpulan kosakata terbatas atau simbol dalam format pseudocode.",
+      "source_reference": "Capaian Pembelajaran Informatika, bagian XI.D.1.1 (Fase D, elemen Berpikir Komputasional)",
+      "in_mvp_scope": false
+    },
+    {
+      "phase": "D",
+      "element": "Literasi Digital",
+      "code": "1.2",
+      "description": "Memahami cara kerja dan penggunaan mesin pencari di internet; mengetahui kualitas informasi dan kredibilitas sumber informasi digital; mengenal ekosistem media pers digital; membedakan fakta, opini, dan hoaks; memahami pemanfaatan perangkat teknologi pengolah dokumen, lembar kerja, dan presentasi; mampu mendeskripsikan komponen, fungsi, dan cara kerja komputer; memahami konsep dan penerapan konektivitas jaringan lokal dan internet baik kabel maupun nirkabel; mengetahui jenis ruang publik virtual; memahami pemanfaatan perangkat teknologi digital untuk produksi dan diseminasi konten; memahami pentingnya menjaga rekam jejak digital, mengamalkan toleransi dan empati di dunia digital, memahami dampak perundungan digital, membuat kata sandi yang aman; memahami pengamanan perangkat dari berbagai jenis malware, memilah informasi yang bersifat privat dan publik, melindungi data pribadi dan identitas digital serta memiliki kesadaran penuh (mindfulness) dalam dunia digital.",
+      "source_reference": "Capaian Pembelajaran Informatika, bagian XI.D.1.2 (Fase D, elemen Literasi Digital)",
+      "in_mvp_scope": false
+    },
+    {
+      "phase": "E",
+      "element": "Berpikir Komputasional",
+      "code": "2.1",
+      "description": "Memahami konsep struktur data dan algoritma standar; menerapkan proses komputasi yang dilakukan manusia secara mandiri atau berkelompok untuk mendapatkan data yang berkualitas; menerapkan algoritma dan struktur data standar untuk menghasilkan berbagai solusi dalam menyelesaikan persoalan; menuliskan solusi rancangan program sederhana dalam format pseudocode yang dekat dengan bahasa komputer; memahami model dan menyimulasikan dinamika Input-Process-Output dalam sebuah komputer Von Neumann, serta memahami peran sistem operasi.",
+      "source_reference": "Capaian Pembelajaran Informatika, bagian XI.D.2.1 (Fase E, elemen Berpikir Komputasional)",
+      "in_mvp_scope": true
+    },
+    {
+      "phase": "E",
+      "element": "Literasi Digital",
+      "code": "2.2",
+      "description": "Memahami penggunaan mesin pencari dengan variabel yang lebih banyak; mengetahui ekosistem periksa fakta untuk memilah fakta dan bukan; menggunakan cara membaca lateral untuk mengevaluasi berbagai informasi digital; memahami pemanfaatan perangkat teknologi yang lebih beragam untuk pengolah dokumen, lembar kerja, dan presentasi; memahami konsep dan penerapan serta konfigurasi keamanan dasar untuk konektivitas jaringan data lokal dan internet baik kabel maupun nirkabel; memahami pemanfaatan media digital untuk produksi dan diseminasi konten, partisipasi dan kolaborasi; menghargai hak atas kekayaan intelektual, mengenal profesi bidang Informatika, memahami penerapan digitalisasi budaya Indonesia, menyaring konten negatif di dunia digital; menerapkan pengelolaan kata sandi dengan manajer kata sandi, dan menerapkan autentikasi dua langkah secara sederhana, serta menerapkan konfigurasi privasi dan keamanan pada akun platform digital.",
+      "source_reference": "Capaian Pembelajaran Informatika, bagian XI.D.2.2 (Fase E, elemen Literasi Digital)",
+      "in_mvp_scope": true
+    },
+    {
+      "phase": "F",
+      "element": "Berpikir Komputasional",
+      "code": "3.1",
+      "description": "Memahami alur proses pengembangan program atau produk teknologi digital; menganalisis persoalan yang bisa menghasilkan lebih dari satu solusi dengan pemahamannya terhadap beberapa strategi algoritmik untuk menghasilkan beberapa alternatif solusi dari satu persoalan dengan memberikan justifikasi efisiensi, kelebihan, dan keterbatasan dari setiap alternatif solusi; mampu memilih dan menerapkan solusi terbaik, paling efisien, dan optimal dengan merancang struktur data yang lebih kompleks dan abstrak; serta mengenali berbagai model jaringan komputer serta mampu melakukan pengiriman data antar perangkat dalam jaringan komputer dan troubleshooting permasalahan jaringan komputer.",
+      "source_reference": "Capaian Pembelajaran Informatika, bagian XI.D.3.1 (Fase F, elemen Berpikir Komputasional)",
+      "in_mvp_scope": true
+    },
+    {
+      "phase": "F",
+      "element": "Literasi Digital",
+      "code": "3.2",
+      "description": "Memahami penggunaan mesin pencari untuk melakukan riset; mengevaluasi kebenaran konten menggunakan verifikasi teks, gambar, dan video; menggunakan cara membaca lateral untuk mengevaluasi informasi digital yang kompleks; merancang kebutuhan sistem komputer sesuai kebutuhan pengguna; memahami konsep dan penerapan serta konfigurasi keamanan lanjut untuk konektivitas jaringan data lokal dan internet baik kabel maupun nirkabel; mengkreasi konten digital dengan peralatan dan metode yang bervariasi; memahami hukum dan perundang-undangan terkait isu digital di Indonesia; memahami pemanfaatan teknologi digital dalam demokrasi; menerapkan pengelolaan kata sandi dengan manajer kata sandi dan autentikasi dua langkah dengan beragam moda; serta memahami pemanfaatan platform loka pasar, perbankan digital, dompet digital beserta aspek keamanannya.",
+      "source_reference": "Capaian Pembelajaran Informatika, bagian XI.D.3.2 (Fase F, elemen Literasi Digital)",
+      "in_mvp_scope": true
+    },
+    {
+      "phase": "F",
+      "element": "Analisis Data",
+      "code": "3.3",
+      "description": "Memanfaatkan sumber data yang terbuka, terpercaya, dan legal untuk mengolah data untuk pengambilan keputusan dan prediksi secara efektif, efisien, dan optimal tanpa atau dengan komputer.",
+      "source_reference": "Capaian Pembelajaran Informatika, bagian XI.D.3.3 (Fase F, elemen Analisis Data)",
+      "in_mvp_scope": true
+    },
+    {
+      "phase": "F",
+      "element": "Algoritma dan Pemrograman",
+      "code": "3.4",
+      "description": "Memahami konsep strategi algoritmik; mengembangkan program komputer terstruktur dalam notasi algoritma atau notasi lain berdasarkan strategi algoritmik yang tepat; mengembangkan, melakukan pemeliharaan, dan penyempurnaan algoritma standar ke dalam kode sumber program dengan memperhatikan kualitasnya; merancang dan mengimplementasikan sebuah program yang menggunakan struktur data kompleks dan tepat menggunakan library atau perangkat yang tersedia.",
+      "source_reference": "Capaian Pembelajaran Informatika, bagian XI.D.3.4 (Fase F, elemen Algoritma dan Pemrograman)",
+      "in_mvp_scope": true
+    }
+  ]
+}
