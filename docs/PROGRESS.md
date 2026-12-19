@@ -5,7 +5,7 @@ Hanya SATU task yang boleh berstatus `IN PROGRESS` dalam satu waktu.
 
 Status: `TODO` · `IN PROGRESS` · `REVIEW` · `DONE` · `BLOCKED`
 
-**Task aktif saat ini:** P3-T1
+**Task aktif saat ini:** P3-T3
 
 Urutan phase mengikuti docs/ARCHITECTURE.md bagian 9. Jangan melompati phase.
 Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
@@ -32,8 +32,8 @@ Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
 - [x] **P2-T10** `DONE` Test: auth, project CRUD, ownership isolation (user A tidak bisa akses data user B)
 
 ## Phase 3 — Curriculum Hub
-- [ ] **P3-T1** `TODO` Migration `curriculum_versions`, `learning_outcomes` + RLS
-- [ ] **P3-T2** `TODO` Migration `learning_objectives` + RLS
+- [x] **P3-T1** `DONE` Migration `curriculum_versions`, `learning_outcomes` + RLS
+- [x] **P3-T2** `DONE` Migration `learning_objectives` + RLS
 - [ ] **P3-T3** `TODO` UI pilih jenjang, fase, kelas, mapel di proyek
 - [ ] **P3-T4** `TODO` CRUD CP (input manual pengguna, dengan sumber dan versi)
 - [ ] **P3-T5** `TODO` CRUD TP + relasi ke CP + urutan

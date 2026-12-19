@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P3-T1 & P3-T2 Migration curriculum, references, learning_objectives, dan learning_pathways + RLS
+- Dikerjakan: Membuat dan menerapkan ke Supabase dua migration Phase 3: `0004_curriculum.sql` (`curriculum_versions`, `learning_outcomes`, `curriculum_references`, `ALTER TABLE projects ADD curriculum_version_id`, helper `can_read_curriculum_version`/`owns_curriculum_version`, RLS read-only data resmi `created_by is null`, serta hardening `revoke execute` dari `anon` pada fungsi Phase 2) dan `0005_objectives_pathways.sql` (`learning_objectives`, `learning_pathways`, `learning_pathway_items`, `owns_pathway()`, dan RLS).
+- File utama yang diubah: `supabase/migrations/0004_curriculum.sql`, `supabase/migrations/0005_objectives_pathways.sql`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): `0004_curriculum.sql`, `0005_objectives_pathways.sql` (sudah diterapkan ke Supabase `iwinpulvkxvcaashdilm`, seluruh tabel `rls_enabled: true`).
+- Keputusan yang diambil / perlu diambil: Tabel `curriculum_references` dan `learning_pathways(+items)` ikut dibuat dalam `0004` & `0005` sesuai urutan migration di `docs/DATABASE.md`; API & UI masing-masing dikerjakan di `P3-T7` dan `P3-T8`.
+- Belum selesai / utang teknis: `P3-T10` (seed CP resmi `informatika-cp.json`) tetap `BLOCKED` menunggu `TODO_PEMILIK`.
+- Hasil lint / typecheck / test: Tidak ada perubahan kode TS; verifikasi `list_tables` menunjukkan seluruh 8 tabel `public` aktif RLS.
+
 ## 2026-12-19 — P2-T10 Suite pengujian auth, project CRUD, dan ownership isolation
 - Dikerjakan: Membuat mock Supabase relasional in-memory (`tests/helpers/mock-supabase.ts`, berlabel contoh/test) dan 3 suite pengujian Vitest: `tests/auth/auth-and-guard.test.ts` (route guard & schema auth), `tests/projects/project-crud-and-isolation.test.ts` (CRUD, dependensi, soft delete, isolasi User A vs User B), dan `tests/projects/project-api.test.ts` (route handler 401/400/404/200/201 + konfirmasi DELETE). Seluruh Phase 2 (Foundation) selesai di kode lokal.
 - File utama yang diubah: `tests/helpers/mock-supabase.ts`, `tests/auth/auth-and-guard.test.ts`, `tests/projects/project-crud-and-isolation.test.ts`, `tests/projects/project-api.test.ts`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
