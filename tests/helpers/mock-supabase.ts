@@ -3,7 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 /**
  * In-memory mock Supabase client (contoh/test — BUKAN database produksi).
- * Meniru operasi select/insert/update + filter eq/is/lt/order/limit untuk pengujian service & API.
+ * Meniru operasi select/insert/update/delete + filter eq/is/lt/order/limit untuk pengujian service & API.
  */
 
 type Row = Record<string, unknown>;
@@ -11,7 +11,14 @@ type Row = Record<string, unknown>;
 export interface MockDbTables {
   projects: Row[];
   modules?: Row[];
+  curriculum_versions?: Row[];
+  learning_outcomes?: Row[];
+  curriculum_references?: Row[];
   learning_objectives?: Row[];
+  learning_pathways?: Row[];
+  learning_pathway_items?: Row[];
+  activity_objectives?: Row[];
+  assessment_objectives?: Row[];
 }
 
 export function createMockSupabaseClient(initial: MockDbTables): {
@@ -21,8 +28,29 @@ export function createMockSupabaseClient(initial: MockDbTables): {
   const tables: MockDbTables = {
     projects: [...initial.projects],
     modules: initial.modules ? [...initial.modules] : undefined,
+    curriculum_versions: initial.curriculum_versions
+      ? [...initial.curriculum_versions]
+      : undefined,
+    learning_outcomes: initial.learning_outcomes
+      ? [...initial.learning_outcomes]
+      : undefined,
+    curriculum_references: initial.curriculum_references
+      ? [...initial.curriculum_references]
+      : undefined,
     learning_objectives: initial.learning_objectives
       ? [...initial.learning_objectives]
+      : undefined,
+    learning_pathways: initial.learning_pathways
+      ? [...initial.learning_pathways]
+      : undefined,
+    learning_pathway_items: initial.learning_pathway_items
+      ? [...initial.learning_pathway_items]
+      : undefined,
+    activity_objectives: initial.activity_objectives
+      ? [...initial.activity_objectives]
+      : undefined,
+    assessment_objectives: initial.assessment_objectives
+      ? [...initial.assessment_objectives]
       : undefined,
   };
 
@@ -31,7 +59,7 @@ export function createMockSupabaseClient(initial: MockDbTables): {
     let orderCol: string | null = null;
     let orderAsc = true;
     let limitCount: number | null = null;
-    let mode: "select" | "insert" | "update" = "select";
+    let mode: "select" | "insert" | "update" | "delete" = "select";
     let payload: Row | null = null;
     let headCountOnly = false;
 
@@ -53,10 +81,27 @@ export function createMockSupabaseClient(initial: MockDbTables): {
       }
 
       if (mode === "insert" && payload) {
+        // Simulasikan unique (project_id, code) pada learning_objectives
+        if (tableName === "learning_objectives") {
+          const duplicate = table.some(
+            (r) =>
+              r.project_id === payload?.project_id && r.code === payload?.code
+          );
+          if (duplicate) {
+            return {
+              data: null,
+              count: null,
+              error: { code: "23505", message: "duplicate key value" },
+            };
+          }
+        }
+
         const now = new Date().toISOString();
         const newRow: Row = {
           id: crypto.randomUUID(),
-          deleted_at: null,
+          ...(tableName === "projects" || tableName === "modules"
+            ? { deleted_at: null }
+            : {}),
           created_at: now,
           updated_at: now,
           ...payload,
@@ -66,6 +111,14 @@ export function createMockSupabaseClient(initial: MockDbTables): {
       }
 
       const matched = table.filter((row) => filters.every((fn) => fn(row)));
+
+      if (mode === "delete") {
+        const remaining = table.filter(
+          (row) => !filters.every((fn) => fn(row))
+        );
+        tables[tableName] = remaining;
+        return { data: matched, count: matched.length, error: null };
+      }
 
       if (mode === "update" && payload) {
         const now = new Date().toISOString();
@@ -84,9 +137,14 @@ export function createMockSupabaseClient(initial: MockDbTables): {
       if (orderCol) {
         const col = orderCol;
         result.sort((a, b) => {
-          const av = String(a[col] ?? "");
-          const bv = String(b[col] ?? "");
-          return orderAsc ? av.localeCompare(bv) : bv.localeCompare(av);
+          const av = a[col];
+          const bv = b[col];
+          if (typeof av === "number" && typeof bv === "number") {
+            return orderAsc ? av - bv : bv - av;
+          }
+          const as = String(av ?? "");
+          const bs = String(bv ?? "");
+          return orderAsc ? as.localeCompare(bs) : bs.localeCompare(as);
         });
       }
       if (limitCount !== null) {
@@ -117,12 +175,18 @@ export function createMockSupabaseClient(initial: MockDbTables): {
         payload = patch;
         return builder;
       },
+      delete() {
+        mode = "delete";
+        return builder;
+      },
       eq(col: string, val: unknown) {
         filters.push((row) => row[col] === val);
         return builder;
       },
       is(col: string, val: null | boolean) {
-        filters.push((row) => (val === null ? row[col] == null : row[col] === val));
+        filters.push((row) =>
+          val === null ? row[col] == null : row[col] === val
+        );
         return builder;
       },
       lt(col: string, val: string) {

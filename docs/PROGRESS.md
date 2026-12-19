@@ -5,7 +5,7 @@ Hanya SATU task yang boleh berstatus `IN PROGRESS` dalam satu waktu.
 
 Status: `TODO` · `IN PROGRESS` · `REVIEW` · `DONE` · `BLOCKED`
 
-**Task aktif saat ini:** P3-T9
+**Task aktif saat ini:** P4-T1 *(catatan: P3-T10 tetap BLOCKED menunggu TODO_PEMILIK di informatika-cp.json)*
 
 Urutan phase mengikuti docs/ARCHITECTURE.md bagian 9. Jangan melompati phase.
 Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
@@ -41,7 +41,7 @@ Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
 - [x] **P3-T7** `DONE` Migration `curriculum_references` + CRUD referensi (sumber dan halaman)
 - [ ] **P3-T10** `BLOCKED` Muat CP resmi dari `data/curriculum/informatika-cp.json` ke database (`curriculum_versions.created_by = null`, hanya entri `in_mvp_scope: true`). Skrip seed deterministik dan idempoten; jangan mengubah teks. **Menunggu pemilik mengisi `TODO_PEMILIK` (nomor/judul regulasi, versi, tahun, URL) dan memeriksa catatan di `docs/curriculum/INFORMATIKA-CP.md`.**
 - [x] **P3-T8** `DONE` Migration `learning_pathways` + `learning_pathway_items`, UI urutan TP (ATP)
-- [ ] **P3-T9** `TODO` Test CP/TP/ATP CRUD dan isolasi kepemilikan (termasuk: data resmi `created_by is null` tidak bisa diubah dari aplikasi)
+- [x] **P3-T9** `DONE` Test CP/TP/ATP CRUD dan isolasi kepemilikan (termasuk: data resmi `created_by is null` tidak bisa diubah dari aplikasi)
 
 ## Phase 4 — Module Builder
 - [ ] **P4-T1** `TODO` Migration `modules`, `module_sections`, `module_versions` + RLS
