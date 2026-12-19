@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P2-T2 Migration helper set_updated_at dan tabel profiles + RLS
+- Dikerjakan: Membuat file migration `0001_extensions_helpers.sql` (`pgcrypto` + `public.set_updated_at()`) dan `0002_profiles.sql` (tabel `public.profiles` termasuk identitas sekolah, trigger `on_auth_user_created` dengan `security definer`, dan policy RLS `profiles_select_own` & `profiles_update_own`).
+- File utama yang diubah: `supabase/migrations/0001_extensions_helpers.sql`, `supabase/migrations/0002_profiles.sql`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): `0001_extensions_helpers.sql`, `0002_profiles.sql` (ditulis di repo; belum dijalankan ke remote Supabase karena proyek `sagaya_exam` masih `INACTIVE`).
+- Keputusan yang diambil / perlu diambil: Fungsi `owns_project` diletakkan di `0003_projects.sql` (`P2-T7`) sesuai perbaikan urutan migration di `docs/DATABASE.md`.
+- Belum selesai / utang teknis: Menjalankan migration `0001` & `0002` ke database Supabase setelah proyek aktif dan disetujui pemilik.
+- Hasil lint / typecheck / test: Tidak ada perubahan kode TS; seluruh suite tetap hijau.
+
 ## 2026-12-19 — P2-T1 Pasang Supabase JS, klien server/browser, dan helper API response
 - Dikerjakan: Instalasi dependensi Phase 2 (`@supabase/supabase-js`, `@supabase/ssr`, `zod`, `react-hook-form`, `@hookform/resolvers`, `@radix-ui/react-label`, `@radix-ui/react-dialog`, `0 vulnerabilities`), pembuatan klien Supabase browser & server (`src/services/supabase/`) tanpa service role di browser, serta helper respons API baku (`src/lib/api-response.ts`).
 - File utama yang diubah: `package.json`, `package-lock.json`, `src/services/supabase/config.ts`, `src/services/supabase/client.ts`, `src/services/supabase/server.ts`, `src/lib/api-response.ts`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
