@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P2-T4 Proteksi route dashboard dan session handling (proxy Next.js 16)
+- Dikerjakan: Membuat aturan proteksi route (`src/services/supabase/route-guard.ts`), session refresh & cookie sync (`src/services/supabase/session.ts`), serta `src/proxy.ts` (konvensi resmi Next.js 16 pengganti `middleware.ts`) yang melindungi `/dashboard`, `/projects`, dan `/settings` serta mengalihkan pengguna terautentikasi dari `/login`/`/register`/`/forgot-password`.
+- File utama yang diubah: `src/services/supabase/route-guard.ts`, `src/services/supabase/session.ts`, `src/proxy.ts`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): Tidak ada.
+- Keputusan yang diambil / perlu diambil: Menggunakan `src/proxy.ts` sesuai standar Next.js 16 dan memisahkan fungsi murni `resolveRouteRedirect()` agar mudah diuji di `P2-T10`.
+- Belum selesai / utang teknis: Pengujian unit route guard ditambahkan di `P2-T10`.
+- Hasil lint / typecheck / test: `npm run lint` lolos; `npm run typecheck` lolos.
+
 ## 2026-12-19 — P2-T3 Halaman register, login, logout, dan password recovery
 - Dikerjakan: Membuat komponen form dasar (`Input`, `Label`, `Textarea`, `Badge`), skema validasi Zod (`src/schemas/auth.ts`), halaman autentikasi `/login`, `/register`, `/forgot-password`, `/reset-password`, callback `/auth/callback`, endpoint `POST /api/auth/logout`, serta menghubungkan tombol landing page ke `/login` & `/register`.
 - File utama yang diubah: `src/components/ui/{input,label,textarea,badge}.tsx`, `src/schemas/auth.ts`, `src/app/(auth)/{layout,login/page,register/page,forgot-password/page,reset-password/page}.tsx`, `src/app/auth/callback/route.ts`, `src/app/api/auth/logout/route.ts`, `src/app/page.tsx`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
