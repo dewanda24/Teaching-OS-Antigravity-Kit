@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { ModuleBuilderWorkspace } from "@/modules/module-builder/components/module-builder-workspace";
 import { uuidSchema } from "@/schemas/curriculum";
+import { listProjectAIGenerations } from "@/services/ai/generators/generation.service";
 import {
   listObjectivesByProject,
   listReferencesByVersion,
@@ -42,17 +43,21 @@ export default async function ModuleEditorPage({
     notFound();
   }
 
-  const [objectives, curriculumReferences, versions] = await Promise.all([
-    listObjectivesByProject(supabase, user.id, project.id).catch(() => []),
-    project.curriculum_version_id
-      ? listReferencesByVersion(
-          supabase,
-          user.id,
-          project.curriculum_version_id
-        ).catch(() => [])
-      : Promise.resolve([]),
-    listModuleVersions(supabase, user.id, mod.id).catch(() => []),
-  ]);
+  const [objectives, curriculumReferences, versions, aiGenerations] =
+    await Promise.all([
+      listObjectivesByProject(supabase, user.id, project.id).catch(() => []),
+      project.curriculum_version_id
+        ? listReferencesByVersion(
+            supabase,
+            user.id,
+            project.curriculum_version_id
+          ).catch(() => [])
+        : Promise.resolve([]),
+      listModuleVersions(supabase, user.id, mod.id).catch(() => []),
+      listProjectAIGenerations(supabase, user.id, project.id, 15).catch(
+        () => []
+      ),
+    ]);
 
   return (
     <ModuleBuilderWorkspace
@@ -61,6 +66,7 @@ export default async function ModuleEditorPage({
       objectives={objectives}
       curriculumReferences={curriculumReferences}
       initialVersions={versions}
+      initialAIGenerations={aiGenerations}
     />
   );
 }

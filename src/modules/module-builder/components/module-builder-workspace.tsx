@@ -14,7 +14,6 @@ import {
   Loader2,
   RefreshCw,
   Save,
-  Sparkles,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -46,6 +45,7 @@ import {
   type SectionStatus,
   type TiptapSectionContent,
 } from "@/schemas/module";
+import type { AIGenerationRecord } from "@/services/ai/generators/generation.service";
 import type {
   CurriculumReferenceRecord,
   LearningObjectiveRecord,
@@ -57,6 +57,7 @@ import type {
 } from "@/services/modules/module.service";
 import type { ProjectRecord } from "@/services/projects/project.service";
 import { cn } from "@/lib/utils";
+import { AIAssistantPanel } from "./ai-assistant-panel";
 import { StructuredSectionEditor } from "./structured-section-editor";
 import { TiptapSectionEditor } from "./tiptap-section-editor";
 
@@ -66,6 +67,7 @@ interface ModuleBuilderWorkspaceProps {
   objectives: LearningObjectiveRecord[];
   curriculumReferences: CurriculumReferenceRecord[];
   initialVersions: ModuleVersionRecord[];
+  initialAIGenerations: AIGenerationRecord[];
 }
 
 type SaveState = "saved" | "dirty" | "saving" | "conflict" | "error";
@@ -76,6 +78,7 @@ export function ModuleBuilderWorkspace({
   objectives,
   curriculumReferences,
   initialVersions,
+  initialAIGenerations,
 }: ModuleBuilderWorkspaceProps) {
   const router = useRouter();
   const [moduleData, setModuleData] =
@@ -736,23 +739,36 @@ export function ModuleBuilderWorkspace({
           )}
         </section>
 
-        {/* Panel Kanan: Placeholder AI Assistant (Phase 5) + Referensi TP Proyek */}
+        {/* Panel Kanan: AI Assistant (Phase 5) + Referensi TP Proyek */}
         <aside className="space-y-4 xl:col-span-3">
-          <Card className="border-accent/30 bg-accent/5">
-            <CardHeader className="pb-3">
-              <div className="flex items-center justify-between gap-2">
-                <CardTitle className="flex items-center gap-1.5 text-sm">
-                  <Sparkles className="size-4 text-accent" />
-                  AI Assistant
-                </CardTitle>
-                <Badge variant="accent">Segera hadir</Badge>
-              </div>
-              <CardDescription className="text-xs">
-                Generasi draft per bagian, pratinjau draft, dan validasi
-                pedagogis akan aktif pada Phase 5 (AI Integration).
-              </CardDescription>
-            </CardHeader>
-          </Card>
+          {activeSection ? (
+            <AIAssistantPanel
+              projectId={project.id}
+              moduleId={moduleData.id}
+              activeSectionType={activeSection.section_type}
+              activeSectionTitle={activeSection.title}
+              initialHistory={initialAIGenerations}
+              onDraftApproved={async ({ snapshotCreated }) => {
+                await handleReloadLatestFromServer();
+                if (snapshotCreated) {
+                  try {
+                    const vRes = await fetch(
+                      `/api/modules/${moduleData.id}/versions`
+                    );
+                    const vJson = (await vRes.json()) as {
+                      success: boolean;
+                      data?: ModuleVersionRecord[];
+                    };
+                    if (vRes.ok && vJson.success && vJson.data) {
+                      setVersions(vJson.data);
+                    }
+                  } catch {
+                    // Abaikan jika refresh riwayat versi sekunder gagal
+                  }
+                }
+              }}
+            />
+          ) : null}
 
           <Card>
             <CardHeader className="pb-3">
