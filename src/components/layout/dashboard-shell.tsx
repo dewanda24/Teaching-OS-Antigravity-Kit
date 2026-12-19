@@ -32,11 +32,11 @@ interface DashboardShellProps {
 const ACTIVE_NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/projects", label: "Proyek Saya", icon: FolderKanban },
+  { href: "/curriculum", label: "Curriculum Hub", icon: BookOpen },
   { href: "/settings", label: "Pengaturan", icon: Settings },
 ] as const;
 
 const UPCOMING_MODULES = [
-  { label: "Curriculum Hub", icon: BookOpen },
   { label: "Module Builder", icon: FileText },
   { label: "Learning Designer", icon: Sparkles },
   { label: "Assessment Lab", icon: ClipboardCheck },

@@ -29,10 +29,18 @@ import {
   type CreateProjectInput,
 } from "@/schemas/project";
 
+interface CurriculumVersionOption {
+  id: string;
+  name: string;
+  version: string;
+  created_by: string | null;
+}
+
 interface ProjectFormProps {
   mode: "create" | "edit";
   projectId?: string;
   initialValues?: CreateProjectInput;
+  curriculumVersions?: CurriculumVersionOption[];
 }
 
 const SELECT_CLASS_NAME =
@@ -42,6 +50,7 @@ export function ProjectForm({
   mode,
   projectId,
   initialValues,
+  curriculumVersions = [],
 }: ProjectFormProps) {
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
@@ -67,6 +76,7 @@ export function ProjectForm({
       learner_characteristics: "",
       learning_model: "",
       facilities: "",
+      curriculum_version_id: "",
     },
   });
 
@@ -296,6 +306,36 @@ export function ProjectForm({
               </select>
             </div>
           ) : null}
+
+          <div className="space-y-1.5 sm:col-span-2">
+            <Label htmlFor="curriculum_version_id">
+              Kurikulum Acuan (Opsional)
+            </Label>
+            <select
+              id="curriculum_version_id"
+              className={SELECT_CLASS_NAME}
+              aria-invalid={Boolean(errors.curriculum_version_id)}
+              {...register("curriculum_version_id")}
+            >
+              <option value="">— Belum memilih versi kurikulum —</option>
+              {curriculumVersions.map((cv) => (
+                <option key={cv.id} value={cv.id}>
+                  {cv.name} ({cv.version}) —{" "}
+                  {cv.created_by === null ? "Resmi" : "Pribadi"}
+                </option>
+              ))}
+            </select>
+            {errors.curriculum_version_id ? (
+              <p className="text-xs text-destructive">
+                {errors.curriculum_version_id.message}
+              </p>
+            ) : (
+              <p className="text-xs text-muted-foreground">
+                Tambah atau kelola versi kurikulum &amp; CP di menu Curriculum
+                Hub.
+              </p>
+            )}
+          </div>
 
           <div className="space-y-1.5 sm:col-span-2">
             <Label htmlFor="description">Deskripsi Singkat (Opsional)</Label>

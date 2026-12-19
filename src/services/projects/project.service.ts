@@ -26,6 +26,7 @@ export interface ProjectRecord {
   learner_characteristics: string | null;
   learning_model: string | null;
   facilities: string | null;
+  curriculum_version_id: string | null;
   deleted_at: string | null;
   created_at: string;
   updated_at: string;
@@ -48,7 +49,7 @@ export interface ProjectDeleteResult {
 }
 
 const PROJECT_COLUMNS =
-  "id, user_id, name, description, education_level, phase, grade, subject, topic, allocation_minutes, status, learner_characteristics, learning_model, facilities, deleted_at, created_at, updated_at";
+  "id, user_id, name, description, education_level, phase, grade, subject, topic, allocation_minutes, status, learner_characteristics, learning_model, facilities, curriculum_version_id, deleted_at, created_at, updated_at";
 
 function toNullable(value: string | undefined): string | null {
   if (value === undefined) return null;
@@ -135,6 +136,7 @@ export async function createProject(
       learner_characteristics: toNullable(input.learner_characteristics),
       learning_model: toNullable(input.learning_model),
       facilities: toNullable(input.facilities),
+      curriculum_version_id: toNullable(input.curriculum_version_id),
     })
     .select(PROJECT_COLUMNS)
     .single();
@@ -172,6 +174,8 @@ export async function updateProject(
     patch.learning_model = toNullable(input.learning_model);
   if (input.facilities !== undefined)
     patch.facilities = toNullable(input.facilities);
+  if (input.curriculum_version_id !== undefined)
+    patch.curriculum_version_id = toNullable(input.curriculum_version_id);
 
   const { data, error } = await supabase
     .from("projects")

@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, BookOpen } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { PROJECT_STATUS_LABELS } from "@/lib/constants/learning";
 import { DeleteProjectDialog } from "@/modules/foundation/components/delete-project-dialog";
 import { ProjectForm } from "@/modules/foundation/components/project-form";
 import { projectIdSchema } from "@/schemas/project";
+import { listCurriculumVersions } from "@/services/curriculum/curriculum.service";
 import {
   getProjectById,
   getProjectDependencies,
@@ -35,48 +37,59 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
-  const dependencies = (await getProjectDependencies(
-    supabase,
-    user.id,
-    project.id
-  )) ?? { modules: 0, objectives: 0 };
+  const [dependencies, curriculumVersions] = await Promise.all([
+    getProjectDependencies(supabase, user.id, project.id).then(
+      (deps) => deps ?? { modules: 0, objectives: 0 }
+    ),
+    listCurriculumVersions(supabase, user.id).catch(() => []),
+  ]);
 
   return (
     <div className="space-y-6">
-      <div>
-        <Link
-          href="/projects"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          Kembali ke daftar proyek
-        </Link>
-        <div className="mt-3 flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            {project.name}
-          </h1>
-          <Badge
-            variant={
-              project.status === "active"
-                ? "default"
-                : project.status === "draft"
-                  ? "secondary"
-                  : "muted"
-            }
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
           >
-            {PROJECT_STATUS_LABELS[project.status]}
-          </Badge>
+            <ArrowLeft className="size-4" aria-hidden="true" />
+            Kembali ke daftar proyek
+          </Link>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+              {project.name}
+            </h1>
+            <Badge
+              variant={
+                project.status === "active"
+                  ? "default"
+                  : project.status === "draft"
+                    ? "secondary"
+                    : "muted"
+              }
+            >
+              {PROJECT_STATUS_LABELS[project.status]}
+            </Badge>
+          </div>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {project.education_level} · Fase {project.phase} · Kelas{" "}
+            {project.grade} · {project.subject} · {project.allocation_minutes}{" "}
+            menit
+          </p>
         </div>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {project.education_level} · Fase {project.phase} · Kelas{" "}
-          {project.grade} · {project.subject} · {project.allocation_minutes}{" "}
-          menit
-        </p>
+
+        <Button asChild variant="secondary">
+          <Link href={`/projects/${project.id}/curriculum`}>
+            <BookOpen aria-hidden="true" />
+            Kelola TP &amp; ATP
+          </Link>
+        </Button>
       </div>
 
       <ProjectForm
         mode="edit"
         projectId={project.id}
+        curriculumVersions={curriculumVersions}
         initialValues={{
           name: project.name,
           description: project.description ?? "",
@@ -90,6 +103,7 @@ export default async function ProjectDetailPage({
           learner_characteristics: project.learner_characteristics ?? "",
           learning_model: project.learning_model ?? "",
           facilities: project.facilities ?? "",
+          curriculum_version_id: project.curriculum_version_id ?? "",
         }}
       />
 

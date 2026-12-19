@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P3-T3 Integrasi kurikulum acuan di proyek dan fondasi Curriculum Service
+- Dikerjakan: Membuat skema Zod Curriculum Hub (`src/schemas/curriculum.ts`) & service lengkap (`src/services/curriculum/curriculum.service.ts`), menambahkan `curriculum_version_id` pada skema/service/form proyek (`ProjectForm`, `/projects/new`, `/projects/[id]`), mengaktifkan tautan `Curriculum Hub` (`/curriculum`) di sidebar `DashboardShell` serta menambahkan `/curriculum` pada `PROTECTED_PREFIXES` di `route-guard.ts`.
+- File utama yang diubah: `src/schemas/curriculum.ts`, `src/services/curriculum/curriculum.service.ts`, `src/schemas/project.ts`, `src/services/projects/project.service.ts`, `src/modules/foundation/components/project-form.tsx`, `src/app/(dashboard)/projects/{new/page,[id]/page}.tsx`, `src/components/layout/dashboard-shell.tsx`, `src/services/supabase/route-guard.ts`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): Tidak ada (memakai `0004_curriculum.sql`).
+- Keputusan yang diambil / perlu diambil: Menambahkan tombol cepat "Kelola TP & ATP" di halaman detail proyek menuju `/projects/[id]/curriculum`.
+- Belum selesai / utang teknis: Halaman `/curriculum` (`P3-T4`, `P3-T7`) dan `/projects/[id]/curriculum` (`P3-T5`, `P3-T6`, `P3-T8`) dikerjakan di task berikutnya.
+- Hasil lint / typecheck / test: `npm run lint` lolos; `npm run typecheck` lolos.
+
 ## 2026-12-19 — P3-T1 & P3-T2 Migration curriculum, references, learning_objectives, dan learning_pathways + RLS
 - Dikerjakan: Membuat dan menerapkan ke Supabase dua migration Phase 3: `0004_curriculum.sql` (`curriculum_versions`, `learning_outcomes`, `curriculum_references`, `ALTER TABLE projects ADD curriculum_version_id`, helper `can_read_curriculum_version`/`owns_curriculum_version`, RLS read-only data resmi `created_by is null`, serta hardening `revoke execute` dari `anon` pada fungsi Phase 2) dan `0005_objectives_pathways.sql` (`learning_objectives`, `learning_pathways`, `learning_pathway_items`, `owns_pathway()`, dan RLS).
 - File utama yang diubah: `supabase/migrations/0004_curriculum.sql`, `supabase/migrations/0005_objectives_pathways.sql`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.

@@ -1,8 +1,21 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { ProjectForm } from "@/modules/foundation/components/project-form";
+import { listCurriculumVersions } from "@/services/curriculum/curriculum.service";
+import { getAuthenticatedUser } from "@/services/supabase/server";
 
-export default function NewProjectPage() {
+export default async function NewProjectPage() {
+  const { supabase, user } = await getAuthenticatedUser();
+  if (!user) {
+    redirect("/login");
+  }
+
+  const curriculumVersions = await listCurriculumVersions(
+    supabase,
+    user.id
+  ).catch(() => []);
+
   return (
     <div className="space-y-6">
       <div>
@@ -17,12 +30,12 @@ export default function NewProjectPage() {
           Buat Proyek Pembelajaran
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Tentukan identitas pembelajaran untuk memulai penyusunan perangkat
-          Informatika.
+          Tentukan identitas pembelajaran dan kurikulum acuan untuk memulai
+          penyusunan perangkat Informatika.
         </p>
       </div>
 
-      <ProjectForm mode="create" />
+      <ProjectForm mode="create" curriculumVersions={curriculumVersions} />
     </div>
   );
 }

@@ -50,6 +50,18 @@ export const createProjectSchema = z.object({
   learner_characteristics: optionalTrimmedText(2000),
   learning_model: optionalTrimmedText(160),
   facilities: optionalTrimmedText(2000),
+  curriculum_version_id: z
+    .string()
+    .trim()
+    .refine(
+      (value) =>
+        value.length === 0 ||
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+          value
+        ),
+      "ID versi kurikulum tidak valid."
+    )
+    .optional(),
 });
 
 export const updateProjectSchema = createProjectSchema
