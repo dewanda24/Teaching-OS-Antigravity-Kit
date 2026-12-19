@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P4-T8 Suite pengujian Module Builder (12 section, If-Match 409, duplicate, versions, isolasi)
+- Dikerjakan: Memperluas mock Supabase in-memory (`tests/helpers/mock-supabase.ts`, berlabel contoh/test) dan menambahkan 2 suite pengujian Phase 4: `tests/modules/module-builder.test.ts` (validasi 12 `section_type` & 8 Dimensi Profil Lulusan, pembuatan 12 section otomatis, update section & konflik `If-Match`, duplikasi, snapshot versi, isolasi User A vs User B) dan `tests/modules/module-api.test.ts` (route handler 401/409/200/201/404). Seluruh Phase 1–4 kini 100% DONE sehingga Phase 5 (AI Integration) memenuhi prasyarat untuk dimulai.
+- File utama yang diubah: `tests/helpers/mock-supabase.ts`, `tests/modules/module-builder.test.ts`, `tests/modules/module-api.test.ts`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): `0006_modules` sudah aktif di Supabase (`11/11` tabel `public` aktif RLS).
+- Keputusan yang diambil / perlu diambil: Izin `git push origin develop`; untuk memulai Phase 5 (AI Integration), pemilik perlu mengonfirmasi pilihan provider AI (`anthropic` default D6, atau `gemini`/`openai`) dan nilai batas harian `AI_DAILY_REQUEST_LIMIT`.
+- Belum selesai / utang teknis: Tidak ada di Phase 4.
+- Hasil lint / typecheck / test: `npm run test` lolos (9 file, 30/30 passed); `npm run lint` lolos (0 error, 0 warning); `npm run typecheck` lolos (0 error); `npm run build` lolos (36 route + Proxy).
+
 ## 2026-12-19 — P4-T4 s/d P4-T7 UI Module Builder 3 panel, editor TipTap & terstruktur, autosave If-Match, duplikasi, dan riwayat versi
 - Dikerjakan: Membangun `TiptapSectionEditor` (StarterKit + Placeholder, toolbar format teks & blok kode), `StructuredSectionEditor` (Informasi Umum, 8 Dimensi Profil Lulusan, Pertanyaan Pemantik, dan Referensi terintegrasi `curriculum_references`), `ModuleBuilderWorkspace` 3 panel lengkap dengan autosave debounce 2 detik + indikator status + penanganan konflik `409 CONFLICT` (`If-Match`), dialog Simpan Versi & Riwayat Versi, tombol Duplikasi, halaman `/modules`, `/modules/[id]`, dan `/projects/[id]/modules`, serta mengaktifkan menu **Module Builder** di sidebar dan proteksi `/modules` di `route-guard.ts`.
 - File utama yang diubah: `src/modules/module-builder/components/{tiptap-section-editor,structured-section-editor,module-builder-workspace,project-modules-client}.tsx`, `src/app/(dashboard)/modules/{page,[id]/page}.tsx`, `src/app/(dashboard)/projects/[id]/modules/page.tsx`, `src/app/(dashboard)/projects/[id]/page.tsx`, `src/components/layout/dashboard-shell.tsx`, `src/services/supabase/route-guard.ts`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.

@@ -9,8 +9,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 type Row = Record<string, unknown>;
 
 export interface MockDbTables {
+  profiles?: Row[];
   projects: Row[];
   modules?: Row[];
+  module_sections?: Row[];
+  module_versions?: Row[];
   curriculum_versions?: Row[];
   learning_outcomes?: Row[];
   curriculum_references?: Row[];
@@ -26,8 +29,15 @@ export function createMockSupabaseClient(initial: MockDbTables): {
   tables: MockDbTables;
 } {
   const tables: MockDbTables = {
+    profiles: initial.profiles ? [...initial.profiles] : undefined,
     projects: [...initial.projects],
     modules: initial.modules ? [...initial.modules] : undefined,
+    module_sections: initial.module_sections
+      ? [...initial.module_sections]
+      : undefined,
+    module_versions: initial.module_versions
+      ? [...initial.module_versions]
+      : undefined,
     curriculum_versions: initial.curriculum_versions
       ? [...initial.curriculum_versions]
       : undefined,
@@ -86,6 +96,21 @@ export function createMockSupabaseClient(initial: MockDbTables): {
           const duplicate = table.some(
             (r) =>
               r.project_id === payload?.project_id && r.code === payload?.code
+          );
+          if (duplicate) {
+            return {
+              data: null,
+              count: null,
+              error: { code: "23505", message: "duplicate key value" },
+            };
+          }
+        }
+        // Simulasikan unique (module_id, section_type) pada module_sections
+        if (tableName === "module_sections") {
+          const duplicate = table.some(
+            (r) =>
+              r.module_id === payload?.module_id &&
+              r.section_type === payload?.section_type
           );
           if (duplicate) {
             return {

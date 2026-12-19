@@ -5,7 +5,7 @@ Hanya SATU task yang boleh berstatus `IN PROGRESS` dalam satu waktu.
 
 Status: `TODO` · `IN PROGRESS` · `REVIEW` · `DONE` · `BLOCKED`
 
-**Task aktif saat ini:** P4-T8
+**Task aktif saat ini:** P5-T1
 
 Urutan phase mengikuti docs/ARCHITECTURE.md bagian 9. Jangan melompati phase.
 Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
@@ -51,7 +51,7 @@ Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
 - [x] **P4-T5** `DONE` Editor TipTap per section, simpan manual
 - [x] **P4-T6** `DONE` Autosave + indikator status simpan + deteksi konflik (`If-Match`)
 - [x] **P4-T7** `DONE` Duplikasi modul, "Simpan versi" (snapshot ke `module_versions`), lihat riwayat versi
-- [ ] **P4-T8** `TODO` Test pembuatan modul dan update section
+- [x] **P4-T8** `DONE` Test pembuatan modul dan update section
 
 ## Phase 5 — AI Integration
 Prasyarat: Phase 1–4 DONE. Baca docs/AI-GUIDELINES.md. Konfirmasi provider ke pemilik (default usulan: Anthropic, ARCHITECTURE D6).
