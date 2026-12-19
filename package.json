@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node -e \"console.log('Test runner belum terpasang; akan disiapkan di P1-T4 (Vitest).')\""
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.4",

@@ -18,17 +18,22 @@
 # production
 /build
 
-# misc
+# supabase local temp
+/supabase/.temp/
+
+# misc & OS
 .DS_Store
+Thumbs.db
 *.pem
 
-# debug
+# debug & logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.log
 
-# env files
+# env files (lindungi semua kecuali .env.example)
 .env*
 !.env.example
 

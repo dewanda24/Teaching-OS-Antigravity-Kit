@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P1-T3 .env.example, .gitignore, README dasar, dan script lint/typecheck/test
+- Dikerjakan: Membuat template `.env.example` (memisahkan variabel publik dan server-only tanpa secret), melengkapi `.gitignore` (termasuk `Thumbs.db`, `supabase/.temp/`, proteksi `.env*` kecuali `.env.example`), memperbarui `README.md` menjadi dokumentasi proyek Teaching OS, dan melengkapi script `test` sementara di `package.json` sebelum pemasangan Vitest di `P1-T4`.
+- File utama yang diubah: `.env.example`, `.gitignore`, `README.md`, `package.json`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): Tidak ada.
+- Keputusan yang diambil / perlu diambil: Script `test` sementara mencetak pesan eksplisit hingga Vitest dipasang pada `P1-T4`.
+- Belum selesai / utang teknis: Runner Vitest + unit test contoh (`P1-T4`).
+- Hasil lint / typecheck / test: `npm run lint` lolos; `npm run typecheck` lolos; `npm run test` berjalan (placeholder P1-T4); `git check-ignore` memverifikasi `.env`/`.env.local` terabaikan dan `.env.example` terlacak.
+
 ## 2026-12-19 — P1-T2 Pasang shadcn/ui, font Inter, dan token warna PRD §13
 - Dikerjakan: Instalasi dependensi shadcn/ui & Lucide (`lucide-react`, `clsx`, `tailwind-merge`, `class-variance-authority`, `@radix-ui/react-slot`), konfigurasi `components.json`, helper `cn()` (`src/lib/utils.ts`), komponen dasar `Button` & `Card`, integrasi font `Inter` via `next/font/google`, serta token warna PRD §13 (`#4338CA`, `#2563EB`, `#8B5CF6`, `#F8FAFC`, `#FFFFFF`, `#172033`, `#E2E8F0`) dan skala radius `10–16px`.
 - File utama yang diubah: `components.json`, `src/lib/utils.ts`, `src/components/ui/button.tsx`, `src/components/ui/card.tsx`, `src/app/globals.css`, `src/app/layout.tsx`, `src/app/page.tsx`, `package.json`, `package-lock.json`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.

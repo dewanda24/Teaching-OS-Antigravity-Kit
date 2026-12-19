@@ -1,57 +1,53 @@
-# Teaching OS — Antigravity Starter Kit
+# Teaching OS
 
-Isi paket ini disalin ke ROOT folder proyek Anda (folder yang akan dibuka di Antigravity).
+**The Operating System for Informatics Teachers** — platform SaaS terpadu bagi Guru Informatika SMA/SMK untuk menghubungkan seluruh alur penyusunan perangkat pembelajaran: referensi kurikulum (CP/TP/ATP), modul ajar, aktivitas pembelajaran, asesmen, audit kualitas pedagogis, hingga ekspor dokumen DOCX dan PDF.
 
-```
-teaching-os/
-├── docs/
-│   ├── PRD.md
-│   ├── ARCHITECTURE.md      (sudah memuat keputusan terkunci D1–D16)
-│   ├── DATABASE.md          (schema rinci, pola RLS, urutan migration)
-│   ├── API-CONTRACTS.md     (endpoint, format error, aturan handler)
-│   ├── AI-GUIDELINES.md     (provider, pipeline, validasi, privasi)
-│   ├── curriculum/INFORMATIKA-CP.md   (catatan sumber CP + hal yang perlu Anda verifikasi)
-│   ├── PROGRESS.md
-│   └── DEVELOPMENT-LOG.md
-├── data/curriculum/informatika-cp.json   (CP resmi Fase D–F, disalin persis dari PDF Anda)
-└── .agent/
-    ├── rules/teaching-os.md
-    └── workflows/
-        ├── start-task.md
-        └── finish-task.md
-```
+## Tech Stack (Terkunci)
 
-## Langkah setup
+- **Framework:** Next.js App Router, React, TypeScript (`strict: true`)
+- **UI & Styling:** Tailwind CSS v4, shadcn/ui, Lucide, font Inter
+- **Backend & Database:** Supabase (PostgreSQL + Auth + Storage) dengan **Supabase JS** (RLS aktif di semua tabel pengguna; tanpa Prisma/Drizzle)
+- **Validasi & Form:** Zod, React Hook Form
+- **Editor:** TipTap
+- **Deployment:** Vercel
 
-1. Buat folder `teaching-os`, jalankan `git init`.
-2. Salin seluruh isi paket ini ke folder itu (pastikan folder `.agent` ikut tersalin, karena diawali titik dan sering tersembunyi).
-3. `git add . && git commit -m "chore: add project docs and agent rules"`.
-4. Buka folder `teaching-os` di Antigravity (satu workspace = satu proyek).
-5. Di Settings Antigravity: pilih mode **Planning**, Review policy **minta persetujuan**, Terminal policy
-   **minta persetujuan** (atau allowlist). Nama menu bisa berbeda antarversi.
-6. Pastikan rule `teaching-os.md` aktif (Always On). Jika Antigravity versi Anda memakai lokasi lain
-   untuk rules/workflows (misalnya `.agents/` atau panel Customizations), pindahkan file ke sana
-   dengan isi yang sama.
-7. Mulai dengan prompt di bawah.
+## Prasyarat & Setup Lokal
 
-## Prompt pembuka (Phase 1, task pertama)
+1. Pastikan **Node.js** (LTS / 20+) dan **npm** terpasang.
+2. Instal dependensi:
+   ```bash
+   npm install
+   ```
+3. Salin `.env.example` menjadi `.env.local` dan lengkapi variabel yang dibutuhkan (jangan pernah commit `.env.local` atau memaparkan secret dengan awalan `NEXT_PUBLIC_`).
+4. Jalankan server pengembangan:
+   ```bash
+   npm run dev
+   ```
 
-```
-/start-task P1-T1
-```
+## Perintah Utama
 
-Setelah Implementation Plan muncul dan Anda setuju, balas "setuju, lanjutkan". Setelah selesai:
+| Perintah | Fungsi |
+|---|---|
+| `npm run dev` | Menjalankan server development Next.js |
+| `npm run build` | Membangun production build Next.js |
+| `npm run start` | Menjalankan hasil production build |
+| `npm run lint` | Menjalankan ESLint |
+| `npm run typecheck` | Memeriksa tipe TypeScript (`tsc --noEmit`) |
+| `npm run test` | Menjalankan suite pengujian |
 
-```
-/finish-task
-```
+## Dokumentasi & Sumber Kebenaran
 
-Commit, lalu buka percakapan BARU untuk task berikutnya.
+- [docs/PRD.md](docs/PRD.md) — Product Requirements Document
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Blueprint teknis & keputusan terkunci (`D1`–`D16`)
+- [docs/DATABASE.md](docs/DATABASE.md) — Schema rinci, pola RLS, dan urutan migration
+- [docs/API-CONTRACTS.md](docs/API-CONTRACTS.md) — Kontrak endpoint, kode error, dan aturan handler
+- [docs/AI-GUIDELINES.md](docs/AI-GUIDELINES.md) — Abstraksi provider AI, pipeline, validator pedagogis, dan privasi
+- [docs/curriculum/INFORMATIKA-CP.md](docs/curriculum/INFORMATIKA-CP.md) — Catatan sumber CP resmi (`data/curriculum/informatika-cp.json`)
+- [docs/PROGRESS.md](docs/PROGRESS.md) — Daftar task dan status progres per phase
+- [docs/DEVELOPMENT-LOG.md](docs/DEVELOPMENT-LOG.md) — Catatan kronologis pengembangan
 
-## Kebiasaan yang menjaga agent tetap di jalur
+## Aturan Alur Kerja
 
-- Satu task kecil per percakapan.
-- Commit sebelum setiap task, supaya bisa `git reset` jika agent melenceng.
-- Baca diff sebelum menerima perubahan; cari file yang tidak Anda minta untuk diubah.
-- Jika agent bertanya, jawab. Jangan suruh ia "terserah".
-- Jangan meletakkan secret di file yang bisa dibaca agent.
+- Aturan proyek aktif: `.agent/rules/teaching-os.md` (workflow di `.agent/workflows/start-task.md` dan `.agent/workflows/finish-task.md`).
+- Branching: `main`, `develop`, dan `feature/<id-task>-<nama-singkat>`.
+- Kerjakan berurutan mengikuti 10 Phase di `docs/ARCHITECTURE.md` bagian 9. Jangan melompati phase atau mengarang data kurikulum resmi.
