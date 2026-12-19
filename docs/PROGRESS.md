@@ -5,7 +5,7 @@ Hanya SATU task yang boleh berstatus `IN PROGRESS` dalam satu waktu.
 
 Status: `TODO` · `IN PROGRESS` · `REVIEW` · `DONE` · `BLOCKED`
 
-**Task aktif saat ini:** P2-T3
+**Task aktif saat ini:** P2-T4
 
 Urutan phase mengikuti docs/ARCHITECTURE.md bagian 9. Jangan melompati phase.
 Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
@@ -22,7 +22,7 @@ Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
 ## Phase 2 — Foundation
 - [x] **P2-T1** `DONE` Buat project Supabase, pasang Supabase JS, klien server dan browser (tanpa service role di browser)
 - [x] **P2-T2** `DONE` Migration helper (`set_updated_at`, fungsi `owns_*`) + `profiles` (termasuk identitas sekolah) + RLS + trigger buat profil saat register
-- [ ] **P2-T3** `TODO` Halaman register, login, logout, password recovery (Supabase Auth, Zod, React Hook Form)
+- [x] **P2-T3** `DONE` Halaman register, login, logout, password recovery (Supabase Auth, Zod, React Hook Form)
 - [ ] **P2-T4** `TODO` Middleware/proteksi route dashboard dan session handling
 - [ ] **P2-T5** `TODO` Layout dashboard + navigasi (modul belum tersedia disembunyikan / "segera hadir")
 - [ ] **P2-T6** `TODO` Halaman profil pengguna

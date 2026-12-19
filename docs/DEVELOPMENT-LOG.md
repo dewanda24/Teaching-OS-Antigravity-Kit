@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P2-T3 Halaman register, login, logout, dan password recovery
+- Dikerjakan: Membuat komponen form dasar (`Input`, `Label`, `Textarea`, `Badge`), skema validasi Zod (`src/schemas/auth.ts`), halaman autentikasi `/login`, `/register`, `/forgot-password`, `/reset-password`, callback `/auth/callback`, endpoint `POST /api/auth/logout`, serta menghubungkan tombol landing page ke `/login` & `/register`.
+- File utama yang diubah: `src/components/ui/{input,label,textarea,badge}.tsx`, `src/schemas/auth.ts`, `src/app/(auth)/{layout,login/page,register/page,forgot-password/page,reset-password/page}.tsx`, `src/app/auth/callback/route.ts`, `src/app/api/auth/logout/route.ts`, `src/app/page.tsx`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): Tidak ada.
+- Keputusan yang diambil / perlu diambil: Validasi parameter `redirectTo`/`next` membatasi hanya path relatif internal (dimulai `/` dan bukan `//`) untuk mencegah open redirect.
+- Belum selesai / utang teknis: Uji end-to-end dengan Supabase live setelah `sagaya_exam` aktif.
+- Hasil lint / typecheck / test: `npm run lint` lolos; `npm run typecheck` lolos.
+
 ## 2026-12-19 — P2-T2 Migration helper set_updated_at dan tabel profiles + RLS
 - Dikerjakan: Membuat file migration `0001_extensions_helpers.sql` (`pgcrypto` + `public.set_updated_at()`) dan `0002_profiles.sql` (tabel `public.profiles` termasuk identitas sekolah, trigger `on_auth_user_created` dengan `security definer`, dan policy RLS `profiles_select_own` & `profiles_update_own`).
 - File utama yang diubah: `supabase/migrations/0001_extensions_helpers.sql`, `supabase/migrations/0002_profiles.sql`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.

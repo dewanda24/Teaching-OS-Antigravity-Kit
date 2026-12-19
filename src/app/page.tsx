@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BookOpen, Layers, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,7 +34,7 @@ export default function HomePage() {
     <main className="mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-6 py-16">
       <section className="mx-auto max-w-2xl space-y-5 text-center">
         <span className="inline-flex items-center rounded-full border border-border bg-card px-3.5 py-1 text-xs font-medium text-primary shadow-xs">
-          Teaching OS · MVP Setup
+          Teaching OS · Informatics Teachers
         </span>
         <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
           The Operating System for Informatics Teachers
@@ -44,9 +45,11 @@ export default function HomePage() {
           ekspor.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <Button disabled>Masuk (Segera hadir — Phase 2)</Button>
-          <Button variant="outline" disabled>
-            Buat Akun (Segera hadir — Phase 2)
+          <Button asChild size="lg">
+            <Link href="/login">Masuk</Link>
+          </Button>
+          <Button asChild variant="outline" size="lg">
+            <Link href="/register">Buat Akun</Link>
           </Button>
         </div>
       </section>
