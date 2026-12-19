@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P2-T5 Layout dashboard dan navigasi responsif
+- Dikerjakan: Membuat `DashboardShell` dengan sidebar desktop & drawer mobile, navigasi aktif (`Dashboard`, `Proyek Saya`, `Pengaturan`), daftar modul mendatang berlabel "Segera hadir" non-interaktif, tombol logout terhubung ke `/api/auth/logout`, `DashboardLayout` dengan cek sesi server (defense-in-depth), `loading.tsx`, dan halaman `/dashboard` lengkap dengan state kosong/error.
+- File utama yang diubah: `src/components/layout/dashboard-shell.tsx`, `src/app/(dashboard)/layout.tsx`, `src/app/(dashboard)/loading.tsx`, `src/app/(dashboard)/dashboard/page.tsx`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): Tidak ada.
+- Keputusan yang diambil / perlu diambil: Modul yang belum dibangun (Curriculum Hub, Module Builder, Learning Designer, Assessment Lab, Module Auditor) ditampilkan non-interaktif dengan badge "Segera hadir" sesuai PRD §13.
+- Belum selesai / utang teknis: Halaman `/settings` (`P2-T6`) dan `/projects` (`P2-T8`) akan disambungkan pada task berikutnya.
+- Hasil lint / typecheck / test: `npm run lint` lolos; `npm run typecheck` lolos.
+
 ## 2026-12-19 — P2-T4 Proteksi route dashboard dan session handling (proxy Next.js 16)
 - Dikerjakan: Membuat aturan proteksi route (`src/services/supabase/route-guard.ts`), session refresh & cookie sync (`src/services/supabase/session.ts`), serta `src/proxy.ts` (konvensi resmi Next.js 16 pengganti `middleware.ts`) yang melindungi `/dashboard`, `/projects`, dan `/settings` serta mengalihkan pengguna terautentikasi dari `/login`/`/register`/`/forgot-password`.
 - File utama yang diubah: `src/services/supabase/route-guard.ts`, `src/services/supabase/session.ts`, `src/proxy.ts`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
