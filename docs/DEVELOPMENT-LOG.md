@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P2-T1 Pasang Supabase JS, klien server/browser, dan helper API response
+- Dikerjakan: Instalasi dependensi Phase 2 (`@supabase/supabase-js`, `@supabase/ssr`, `zod`, `react-hook-form`, `@hookform/resolvers`, `@radix-ui/react-label`, `@radix-ui/react-dialog`, `0 vulnerabilities`), pembuatan klien Supabase browser & server (`src/services/supabase/`) tanpa service role di browser, serta helper respons API baku (`src/lib/api-response.ts`).
+- File utama yang diubah: `package.json`, `package-lock.json`, `src/services/supabase/config.ts`, `src/services/supabase/client.ts`, `src/services/supabase/server.ts`, `src/lib/api-response.ts`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): Tidak ada.
+- Keputusan yang diambil / perlu diambil: Proyek target Supabase `sagaya_exam` (`https://iwinpulvkxvcaashdilm.supabase.co`) masih `INACTIVE` karena batas 2 proyek aktif gratis Supabase; pemilik perlu mem-pause salah satu proyek aktif lain sebelum migration dijalankan ke remote.
+- Belum selesai / utang teknis: Pengisian `.env.local` & restore proyek `sagaya_exam` di Supabase setelah kuota proyek aktif tersedia.
+- Hasil lint / typecheck / test: `npm run lint` lolos; `npm run typecheck` lolos; `npm run test` lolos (3/3).
+
 ## 2026-12-19 — P1-T5 Hubungkan remote GitHub dan push branch main & develop
 - Dikerjakan: Menghubungkan remote `origin` ke `https://github.com/dewanda24/Teaching-OS-Antigravity-Kit.git`, lalu mendorong branch `main` dan `develop`. Seluruh Phase 1 (Project Setup) selesai.
 - File utama yang diubah: `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
