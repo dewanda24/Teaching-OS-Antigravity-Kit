@@ -3,9 +3,13 @@ import { notFound, redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { PROJECT_STATUS_LABELS } from "@/lib/constants/learning";
+import { DeleteProjectDialog } from "@/modules/foundation/components/delete-project-dialog";
 import { ProjectForm } from "@/modules/foundation/components/project-form";
 import { projectIdSchema } from "@/schemas/project";
-import { getProjectById } from "@/services/projects/project.service";
+import {
+  getProjectById,
+  getProjectDependencies,
+} from "@/services/projects/project.service";
 import { getAuthenticatedUser } from "@/services/supabase/server";
 
 interface ProjectDetailPageProps {
@@ -30,6 +34,12 @@ export default async function ProjectDetailPage({
   if (!project) {
     notFound();
   }
+
+  const dependencies = (await getProjectDependencies(
+    supabase,
+    user.id,
+    project.id
+  )) ?? { modules: 0, objectives: 0 };
 
   return (
     <div className="space-y-6">
@@ -81,6 +91,12 @@ export default async function ProjectDetailPage({
           learning_model: project.learning_model ?? "",
           facilities: project.facilities ?? "",
         }}
+      />
+
+      <DeleteProjectDialog
+        projectId={project.id}
+        projectName={project.name}
+        dependencies={dependencies}
       />
     </div>
   );

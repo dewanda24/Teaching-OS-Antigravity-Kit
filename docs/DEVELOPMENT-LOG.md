@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P2-T9 Delete project dengan konfirmasi dan cek dependensi
+- Dikerjakan: Membuat komponen `Dialog` (`@radix-ui/react-dialog`) dan `DeleteProjectDialog` yang menampilkan ringkasan jumlah dependensi (modul ajar & TP), mewajibkan centang konfirmasi eksplisit, dan mengirim permintaan soft delete `DELETE /api/projects/[id]` dengan body `{ confirm: true }` serta fallback `?confirm=true`, terintegrasi pada halaman detail `/projects/[id]`.
+- File utama yang diubah: `src/components/ui/dialog.tsx`, `src/modules/foundation/components/delete-project-dialog.tsx`, `src/app/(dashboard)/projects/[id]/page.tsx`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): Tidak ada.
+- Keputusan yang diambil / perlu diambil: Menggunakan soft delete sesuai D12; `getProjectDependencies` mengembalikan 0 secara aman jika tabel Phase 3/4 (`learning_objectives`, `modules`) belum dibuat dan otomatis menghitung saat tabel tersedia.
+- Belum selesai / utang teknis: Pengujian otomatis auth, project CRUD, dan ownership isolation di `P2-T10`.
+- Hasil lint / typecheck / test: `npm run lint` lolos; `npm run typecheck` lolos.
+
 ## 2026-12-19 — P2-T8 API dan UI project (create, list, detail, update)
 - Dikerjakan: Membuat konstanta pembelajaran (`src/lib/constants/learning.ts`), skema Zod proyek (`src/schemas/project.ts`), service proyek dengan isolasi `user_id` & cursor pagination (`src/services/projects/project.service.ts`), route handler `/api/projects` & `/api/projects/[id]`, serta UI `/projects`, `/projects/new`, `/projects/[id]`, dan `ProjectForm` (dengan saran model pembelajaran & catatan CP SMK).
 - File utama yang diubah: `src/lib/constants/learning.ts`, `src/schemas/project.ts`, `src/services/projects/project.service.ts`, `src/app/api/projects/route.ts`, `src/app/api/projects/[id]/route.ts`, `src/modules/foundation/components/project-form.tsx`, `src/app/(dashboard)/projects/{page,new/page,[id]/page}.tsx`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
