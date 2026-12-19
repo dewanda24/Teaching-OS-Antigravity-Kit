@@ -2,10 +2,10 @@
   "_README": "Data resmi dari berkas yang diberikan pemilik. Teks 'description' disalin persis dari sumber (diverifikasi otomatis). JANGAN diubah/diparafrasekan. Perubahan hanya oleh pemilik berdasarkan dokumen sumber.",
   "curriculum_version": {
     "name": "Capaian Pembelajaran Mata Pelajaran Informatika",
-    "version": "TODO_PEMILIK",
-    "effective_year": null,
-    "source_name": "TODO_PEMILIK: isi nomor dan judul keputusan/regulasi resmi (tidak tertera di berkas yang diberikan)",
-    "source_url": "TODO_PEMILIK",
+    "version": "046/H/KR/2025",
+    "effective_year": 2025,
+    "source_name": "Keputusan Kepala BSKAP Kemendikdasmen Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada Pendidikan Anak Usia Dini, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah",
+    "source_url": "https://kurikulum.kemendikdasmen.go.id",
     "source_file": "9._INFORMATIKA.pdf (10 halaman, dimulai dari bagian XI. Capaian Pembelajaran Informatika)",
     "created_by": null
   },

@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P3-T10 Seed CP resmi Informatika (SK BSKAP 046/H/KR/2025) deterministik & idempoten
+- Dikerjakan: Melengkapi metadata regulasi resmi (terverifikasi dan disetujui pemilik: SK Kepala BSKAP Kemendikdasmen No. `046/H/KR/2025`, tahun `2025`, URL `https://kurikulum.kemendikdasmen.go.id`) pada `data/curriculum/informatika-cp.json` tanpa mengubah teks CP, membuat generator seed deterministik-idempoten (`src/services/curriculum/official-cp-seed.ts` + `scripts/generate-cp-seed.mjs`), menghasilkan `supabase/seed.sql`, menjalankannya ke Supabase (terverifikasi 1 versi kurikulum resmi, 1 referensi regulasi resmi, 2 CP Fase E, 4 CP Fase F, 0 CP Fase D, idempoten saat dijalankan ulang), serta menambahkan test integritas verbatim `tests/curriculum/official-cp-seed.test.ts`. Seluruh Phase 3 (Curriculum Hub) kini 100% DONE.
+- File utama yang diubah: `data/curriculum/informatika-cp.json`, `src/services/curriculum/official-cp-seed.ts`, `scripts/generate-cp-seed.mjs`, `supabase/seed.sql`, `tests/curriculum/official-cp-seed.test.ts`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): Seed idempoten `supabase/seed.sql` dijalankan ke Supabase `iwinpulvkxvcaashdilm`.
+- Keputusan yang diambil / perlu diambil: Pemilik mengonfirmasi SK BSKAP `046/H/KR/2025` (Fase E 2 elemen + Fase F 4 elemen). Siap push `develop` ke GitHub dan lanjut ke Phase 4 (Module Builder).
+- Belum selesai / utang teknis: Tidak ada di Phase 3.
+- Hasil lint / typecheck / test: `npm run test` lolos (7 file, 27/27 passed); `npm run lint` lolos; `npm run typecheck` lolos.
+
 ## 2026-12-19 — P3-T9 Suite pengujian Curriculum Hub (CP, TP, Referensi, ATP, data resmi read-only, isolasi)
 - Dikerjakan: Memperluas mock Supabase in-memory (`tests/helpers/mock-supabase.ts`, berlabel contoh/test) dan menambahkan 2 suite pengujian Phase 3: `tests/curriculum/curriculum-crud-and-isolation.test.ts` & `tests/curriculum/curriculum-api.test.ts` yang memverifikasi CRUD CP/TP/Referensi/ATP, penyembunyian Fase D di MVP, proteksi read-only data resmi (`created_by is null` → `403 FORBIDDEN`), isolasi User A vs User B (`404 NOT_FOUND`), konflik dependensi (`409 CONFLICT`), dan proteksi TP `approved` dari perubahan otomatis AI.
 - File utama yang diubah: `tests/helpers/mock-supabase.ts`, `tests/curriculum/curriculum-crud-and-isolation.test.ts`, `tests/curriculum/curriculum-api.test.ts`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
