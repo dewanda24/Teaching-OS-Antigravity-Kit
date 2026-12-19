@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P4-T1 & P4-T2 Migration 0006_modules + RLS, instalasi TipTap, dan skema Zod 12 section
+- Dikerjakan: Membuat dan menerapkan migration `0006_modules.sql` ke Supabase (`modules`, `module_sections`, `module_versions` append-only, `owns_module()` dengan `revoke execute` dari `anon`, dan RLS soft delete), menginstal dependensi TipTap (`@tiptap/react`, `@tiptap/pm`, `@tiptap/starter-kit`, `@tiptap/extension-placeholder`, `0 vulnerabilities`), membuat skema Zod lengkap untuk 12 `section_type` termasuk 8 Dimensi Profil Lulusan (`src/schemas/module.ts`), dan membangun `src/services/modules/module.service.ts`.
+- File utama yang diubah: `supabase/migrations/0006_modules.sql`, `package.json`, `package-lock.json`, `src/schemas/module.ts`, `src/lib/module-error.ts`, `src/services/modules/module.service.ts`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): `0006_modules.sql` (sudah aktif di Supabase `iwinpulvkxvcaashdilm`).
+- Keputusan yang diambil / perlu diambil: Menggunakan 8 Dimensi Profil Lulusan sesuai `INFORMATIKA-CP.md`; `If-Match: <updated_at>` di `updateModuleSection` mengembalikan `409 CONFLICT` saat konflik tab.
+- Belum selesai / utang teknis: Route handler API (`P4-T3`/`P4-T6`/`P4-T7`), UI Module Builder 3 panel + TipTap (`P4-T4`–`P4-T7`), dan suite test (`P4-T8`).
+- Hasil lint / typecheck / test: `npm run lint` lolos; `npm run typecheck` lolos.
+
 ## 2026-12-19 — P3-T10 Seed CP resmi Informatika (SK BSKAP 046/H/KR/2025) deterministik & idempoten
 - Dikerjakan: Melengkapi metadata regulasi resmi (terverifikasi dan disetujui pemilik: SK Kepala BSKAP Kemendikdasmen No. `046/H/KR/2025`, tahun `2025`, URL `https://kurikulum.kemendikdasmen.go.id`) pada `data/curriculum/informatika-cp.json` tanpa mengubah teks CP, membuat generator seed deterministik-idempoten (`src/services/curriculum/official-cp-seed.ts` + `scripts/generate-cp-seed.mjs`), menghasilkan `supabase/seed.sql`, menjalankannya ke Supabase (terverifikasi 1 versi kurikulum resmi, 1 referensi regulasi resmi, 2 CP Fase E, 4 CP Fase F, 0 CP Fase D, idempoten saat dijalankan ulang), serta menambahkan test integritas verbatim `tests/curriculum/official-cp-seed.test.ts`. Seluruh Phase 3 (Curriculum Hub) kini 100% DONE.
 - File utama yang diubah: `data/curriculum/informatika-cp.json`, `src/services/curriculum/official-cp-seed.ts`, `scripts/generate-cp-seed.mjs`, `supabase/seed.sql`, `tests/curriculum/official-cp-seed.test.ts`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
