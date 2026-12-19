@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P1-T2 Pasang shadcn/ui, font Inter, dan token warna PRD §13
+- Dikerjakan: Instalasi dependensi shadcn/ui & Lucide (`lucide-react`, `clsx`, `tailwind-merge`, `class-variance-authority`, `@radix-ui/react-slot`), konfigurasi `components.json`, helper `cn()` (`src/lib/utils.ts`), komponen dasar `Button` & `Card`, integrasi font `Inter` via `next/font/google`, serta token warna PRD §13 (`#4338CA`, `#2563EB`, `#8B5CF6`, `#F8FAFC`, `#FFFFFF`, `#172033`, `#E2E8F0`) dan skala radius `10–16px`.
+- File utama yang diubah: `components.json`, `src/lib/utils.ts`, `src/components/ui/button.tsx`, `src/components/ui/card.tsx`, `src/app/globals.css`, `src/app/layout.tsx`, `src/app/page.tsx`, `package.json`, `package-lock.json`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): Tidak ada.
+- Keputusan yang diambil / perlu diambil: Varian `outline` dan `ghost` pada `Button` memakai hover `bg-muted` agar warna `secondary` (`#2563EB`) dan `accent` (`#8B5CF6`) tetap khusus untuk tombol varian masing-masing sesuai palet PRD. Keputusan selanjutnya: persetujuan merge `feature/P1-T2-shadcn-design-tokens` ke `develop`.
+- Belum selesai / utang teknis: Test runner (`npm run test`) baru akan disiapkan di `P1-T4`.
+- Hasil lint / typecheck / test: `npm run lint` lolos (0 error, 0 warning); `npm run typecheck` lolos (0 error); `npm run build` lolos; `npm run test` belum berlaku (P1-T4).
+
 ## 2026-12-19 — P1-T1 Inisialisasi Next.js, TypeScript, Tailwind CSS, src/, dan ESLint
 - Dikerjakan: Inisialisasi proyek Next.js 16.5.3 (App Router), React 19.3.1, TypeScript 6.0.3 (`strict: true`, path alias `@/*`), Tailwind CSS 4.3.5 (`@tailwindcss/postcss`), ESLint 9 (`eslint-config-next` flat config), `.gitignore`, dan halaman awal `src/app/`.
 - File utama yang diubah: `package.json`, `package-lock.json`, `.gitignore`, `next.config.ts`, `tsconfig.json`, `postcss.config.mjs`, `eslint.config.mjs`, `src/app/globals.css`, `src/app/layout.tsx`, `src/app/page.tsx`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
