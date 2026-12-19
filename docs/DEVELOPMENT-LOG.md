@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P1-T4 Setup test runner (Vitest) dengan test contoh
+- Dikerjakan: Instalasi `vitest` (v5.1.2, `0 vulnerabilities`), konfigurasi `vitest.config.ts` dengan alias `@/*` → `./src/*`, pembaruan script `test` (`vitest run`) & `test:watch` di `package.json`, serta pembuatan unit test contoh di `tests/lib/utils.test.ts` (3 test case untuk helper `cn()`).
+- File utama yang diubah: `vitest.config.ts`, `tests/lib/utils.test.ts`, `package.json`, `package-lock.json`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): Tidak ada.
+- Keputusan yang diambil / perlu diambil: Menggunakan alias path manual di `vitest.config.ts` agar tidak menambah dependensi tambahan yang belum perlu. Keputusan selanjutnya: URL repository GitHub & izin `git push` untuk `P1-T5` (atau lanjut ke Phase 2 bila remote ingin dihubungkan belakangan).
+- Belum selesai / utang teknis: Menghubungkan remote GitHub & push branch `main`/`develop` (`P1-T5`).
+- Hasil lint / typecheck / test: `npm run test` lolos (1 file, 3/3 test passed); `npm run lint` lolos (0 error, 0 warning); `npm run typecheck` lolos (0 error); `npm run build` lolos.
+
 ## 2026-12-19 — P1-T3 .env.example, .gitignore, README dasar, dan script lint/typecheck/test
 - Dikerjakan: Membuat template `.env.example` (memisahkan variabel publik dan server-only tanpa secret), melengkapi `.gitignore` (termasuk `Thumbs.db`, `supabase/.temp/`, proteksi `.env*` kecuali `.env.example`), memperbarui `README.md` menjadi dokumentasi proyek Teaching OS, dan melengkapi script `test` sementara di `package.json` sebelum pemasangan Vitest di `P1-T4`.
 - File utama yang diubah: `.env.example`, `.gitignore`, `README.md`, `package.json`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
