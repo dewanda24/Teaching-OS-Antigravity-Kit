@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P1-T5 Hubungkan remote GitHub dan push branch main & develop
+- Dikerjakan: Menghubungkan remote `origin` ke `https://github.com/dewanda24/Teaching-OS-Antigravity-Kit.git`, lalu mendorong branch `main` dan `develop`. Seluruh Phase 1 (Project Setup) selesai.
+- File utama yang diubah: `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): Tidak ada.
+- Keputusan yang diambil / perlu diambil: Menunggu persiapan/konfirmasi proyek Supabase untuk memulai Phase 2 (`P2-T1`).
+- Belum selesai / utang teknis: Tidak ada di Phase 1.
+- Hasil lint / typecheck / test: Tidak ada perubahan kode sumber; seluruh verifikasi `P1-T4` tetap hijau.
+
 ## 2026-12-19 — P1-T4 Setup test runner (Vitest) dengan test contoh
 - Dikerjakan: Instalasi `vitest` (v5.1.2, `0 vulnerabilities`), konfigurasi `vitest.config.ts` dengan alias `@/*` → `./src/*`, pembaruan script `test` (`vitest run`) & `test:watch` di `package.json`, serta pembuatan unit test contoh di `tests/lib/utils.test.ts` (3 test case untuk helper `cn()`).
 - File utama yang diubah: `vitest.config.ts`, `tests/lib/utils.test.ts`, `package.json`, `package-lock.json`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.

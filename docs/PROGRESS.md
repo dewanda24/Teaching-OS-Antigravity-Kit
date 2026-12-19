@@ -5,7 +5,7 @@ Hanya SATU task yang boleh berstatus `IN PROGRESS` dalam satu waktu.
 
 Status: `TODO` · `IN PROGRESS` · `REVIEW` · `DONE` · `BLOCKED`
 
-**Task aktif saat ini:** P1-T5
+**Task aktif saat ini:** P2-T1
 
 Urutan phase mengikuti docs/ARCHITECTURE.md bagian 9. Jangan melompati phase.
 Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
@@ -17,7 +17,7 @@ Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
 - [x] **P1-T2** `DONE` Pasang shadcn/ui, font Inter, token warna dari PRD 13.2 (Primary #4338CA dst.)
 - [x] **P1-T3** `DONE` `.env.example`, `.gitignore`, README dasar, script `lint`, `typecheck`, `test`
 - [x] **P1-T4** `DONE` Setup test runner (mis. Vitest) dengan satu test contoh
-- [ ] **P1-T5** `TODO` Hubungkan remote GitHub dan push branch `main` & `develop`
+- [x] **P1-T5** `DONE` Hubungkan remote GitHub dan push branch `main` & `develop`
 
 ## Phase 2 — Foundation
 - [ ] **P2-T1** `TODO` Buat project Supabase, pasang Supabase JS, klien server dan browser (tanpa service role di browser)
