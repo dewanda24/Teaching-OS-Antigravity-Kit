@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P2-T8 API dan UI project (create, list, detail, update)
+- Dikerjakan: Membuat konstanta pembelajaran (`src/lib/constants/learning.ts`), skema Zod proyek (`src/schemas/project.ts`), service proyek dengan isolasi `user_id` & cursor pagination (`src/services/projects/project.service.ts`), route handler `/api/projects` & `/api/projects/[id]`, serta UI `/projects`, `/projects/new`, `/projects/[id]`, dan `ProjectForm` (dengan saran model pembelajaran & catatan CP SMK).
+- File utama yang diubah: `src/lib/constants/learning.ts`, `src/schemas/project.ts`, `src/services/projects/project.service.ts`, `src/app/api/projects/route.ts`, `src/app/api/projects/[id]/route.ts`, `src/modules/foundation/components/project-form.tsx`, `src/app/(dashboard)/projects/{page,new/page,[id]/page}.tsx`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): Tidak ada (memakai `0003_projects.sql`).
+- Keputusan yang diambil / perlu diambil: `learning_model` memakai input bebas dengan `<datalist>` saran sesuai keputusan D11; proyek milik user lain selalu mengembalikan `404 NOT_FOUND` agar keberadaannya tidak bocor.
+- Belum selesai / utang teknis: Dialog konfirmasi hapus & tampilkan jumlah dependensi di UI (`P2-T9`), serta suite test (`P2-T10`).
+- Hasil lint / typecheck / test: `npm run lint` lolos; `npm run typecheck` lolos.
+
 ## 2026-12-19 — P2-T7 Migration tabel projects, fungsi owns_project, dan RLS soft delete
 - Dikerjakan: Membuat `supabase/migrations/0003_projects.sql` berisi tabel `public.projects` (tanpa `curriculum_version_id` yang masuk Phase 3 `0004_curriculum`), indeks `(user_id, deleted_at, updated_at desc)`, trigger `set_updated_at`, fungsi `public.owns_project(uuid)`, serta policy RLS terpisah `SELECT`, `INSERT`, dan `UPDATE` (mengizinkan soft delete `deleted_at = now()` tanpa hard delete dari aplikasi).
 - File utama yang diubah: `supabase/migrations/0003_projects.sql`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
