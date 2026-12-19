@@ -5,7 +5,7 @@ Hanya SATU task yang boleh berstatus `IN PROGRESS` dalam satu waktu.
 
 Status: `TODO` · `IN PROGRESS` · `REVIEW` · `DONE` · `BLOCKED`
 
-**Task aktif saat ini:** P4-T3
+**Task aktif saat ini:** P4-T4
 
 Urutan phase mengikuti docs/ARCHITECTURE.md bagian 9. Jangan melompati phase.
 Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
@@ -46,7 +46,7 @@ Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
 ## Phase 4 — Module Builder
 - [x] **P4-T1** `DONE` Migration `modules`, `module_sections`, `module_versions` + RLS
 - [x] **P4-T2** `DONE` Schema Zod untuk 12 `section_type` (format tiptap vs structured, lihat DATABASE.md)
-- [ ] **P4-T3** `TODO` Buat modul (section standar dibuat otomatis) + daftar modul per proyek
+- [x] **P4-T3** `DONE` Buat modul (section standar dibuat otomatis) + daftar modul per proyek
 - [ ] **P4-T4** `TODO` Layout Module Builder 3 panel (kiri navigasi, tengah editor, kanan placeholder AI)
 - [ ] **P4-T5** `TODO` Editor TipTap per section, simpan manual
 - [ ] **P4-T6** `TODO` Autosave + indikator status simpan + deteksi konflik (`If-Match`)

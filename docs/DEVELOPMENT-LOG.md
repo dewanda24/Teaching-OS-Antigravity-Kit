@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P4-T3 API Module Builder (buat modul 12 section, update section If-Match, duplikasi, snapshot versi)
+- Dikerjakan: Membuat seluruh 6 route handler API Module Builder (`/api/projects/[id]/modules`, `/api/modules/[id]`, `/api/modules/[id]/sections`, `/api/sections/[id]` dengan header `If-Match: <updated_at>` → `409 CONFLICT`, `/api/modules/[id]/duplicate`, dan `/api/modules/[id]/versions`).
+- File utama yang diubah: `src/app/api/projects/[id]/modules/route.ts`, `src/app/api/modules/[id]/route.ts`, `src/app/api/modules/[id]/sections/route.ts`, `src/app/api/sections/[id]/route.ts`, `src/app/api/modules/[id]/duplicate/route.ts`, `src/app/api/modules/[id]/versions/route.ts`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): Tidak ada (memakai `0006_modules.sql`).
+- Keputusan yang diambil / perlu diambil: Semua endpoint memverifikasi auth → validasi UUID/Zod → cek kepemilikan proyek/modul (`404 NOT_FOUND` untuk lintas akun).
+- Belum selesai / utang teknis: UI daftar modul & Module Builder 3 panel + TipTap + autosave + riwayat versi (`P4-T4`–`P4-T7`), serta suite test (`P4-T8`).
+- Hasil lint / typecheck / test: `npm run lint` lolos; `npm run typecheck` lolos.
+
 ## 2026-12-19 — P4-T1 & P4-T2 Migration 0006_modules + RLS, instalasi TipTap, dan skema Zod 12 section
 - Dikerjakan: Membuat dan menerapkan migration `0006_modules.sql` ke Supabase (`modules`, `module_sections`, `module_versions` append-only, `owns_module()` dengan `revoke execute` dari `anon`, dan RLS soft delete), menginstal dependensi TipTap (`@tiptap/react`, `@tiptap/pm`, `@tiptap/starter-kit`, `@tiptap/extension-placeholder`, `0 vulnerabilities`), membuat skema Zod lengkap untuk 12 `section_type` termasuk 8 Dimensi Profil Lulusan (`src/schemas/module.ts`), dan membangun `src/services/modules/module.service.ts`.
 - File utama yang diubah: `supabase/migrations/0006_modules.sql`, `package.json`, `package-lock.json`, `src/schemas/module.ts`, `src/lib/module-error.ts`, `src/services/modules/module.service.ts`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
