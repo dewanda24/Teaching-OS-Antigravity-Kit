@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P2-T10 Suite pengujian auth, project CRUD, dan ownership isolation
+- Dikerjakan: Membuat mock Supabase relasional in-memory (`tests/helpers/mock-supabase.ts`, berlabel contoh/test) dan 3 suite pengujian Vitest: `tests/auth/auth-and-guard.test.ts` (route guard & schema auth), `tests/projects/project-crud-and-isolation.test.ts` (CRUD, dependensi, soft delete, isolasi User A vs User B), dan `tests/projects/project-api.test.ts` (route handler 401/400/404/200/201 + konfirmasi DELETE). Seluruh Phase 2 (Foundation) selesai di kode lokal.
+- File utama yang diubah: `tests/helpers/mock-supabase.ts`, `tests/auth/auth-and-guard.test.ts`, `tests/projects/project-crud-and-isolation.test.ts`, `tests/projects/project-api.test.ts`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): Belum dijalankan ke remote Supabase (`0001`–`0003` siap di repo menunggu restore `sagaya_exam`).
+- Keputusan yang diambil / perlu diambil: Pemilik perlu memutuskan proyek Supabase aktif mana yang di-pause agar `sagaya_exam` bisa di-restore + menjalankan migration `0001`–`0003`, serta izin `git push origin develop`.
+- Belum selesai / utang teknis: Eksekusi migration `0001`–`0003` ke Supabase live & pengujian login end-to-end setelah `.env.local` terisi.
+- Hasil lint / typecheck / test: `npm run test` lolos (4 file, 19/19 passed); `npm run lint` lolos (0 error, 0 warning); `npm run typecheck` lolos (0 error); `npm run build` lolos (15 route + Proxy Next.js 16).
+
 ## 2026-12-19 — P2-T9 Delete project dengan konfirmasi dan cek dependensi
 - Dikerjakan: Membuat komponen `Dialog` (`@radix-ui/react-dialog`) dan `DeleteProjectDialog` yang menampilkan ringkasan jumlah dependensi (modul ajar & TP), mewajibkan centang konfirmasi eksplisit, dan mengirim permintaan soft delete `DELETE /api/projects/[id]` dengan body `{ confirm: true }` serta fallback `?confirm=true`, terintegrasi pada halaman detail `/projects/[id]`.
 - File utama yang diubah: `src/components/ui/dialog.tsx`, `src/modules/foundation/components/delete-project-dialog.tsx`, `src/app/(dashboard)/projects/[id]/page.tsx`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
