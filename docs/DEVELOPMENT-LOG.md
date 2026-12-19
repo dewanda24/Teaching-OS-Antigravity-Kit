@@ -17,6 +17,14 @@ Format entri:
 
 ---
 
+## 2026-12-19 — P3-T5, P3-T6, & P3-T8 API & UI CRUD TP (relasi CP, urutan, approval) serta ATP
+- Dikerjakan: Membuat seluruh route handler TP & ATP (`/api/projects/[id]/objectives`, `/api/objectives/[id]`, `/api/projects/[id]/objectives/order`, `/api/projects/[id]/pathways`, `/api/pathways/[id]/items`) dengan validasi Zod, proteksi `409 CONFLICT` saat TP dipakai aktivitas/soal (kecuali `?force=true`), serta halaman `/projects/[id]/curriculum` (`ProjectCurriculumClient`) untuk mengelola TP, persetujuan `draft`/`approved`, urutan naik/turun, dan penyusunan ATP.
+- File utama yang diubah: `src/app/api/projects/[id]/objectives/route.ts`, `src/app/api/projects/[id]/objectives/order/route.ts`, `src/app/api/objectives/[id]/route.ts`, `src/app/api/projects/[id]/pathways/route.ts`, `src/app/api/pathways/[id]/items/route.ts`, `src/modules/curriculum-hub/components/project-curriculum-client.tsx`, `src/app/(dashboard)/projects/[id]/curriculum/page.tsx`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
+- Migration (jika ada): Tidak ada (memakai `0005_objectives_pathways.sql`).
+- Keputusan yang diambil / perlu diambil: Endpoint pengurutan TP dan item ATP menerima baik objek `{ objective_ids: [...] }` maupun array mentah `[...]` agar selaras penuh dengan `API-CONTRACTS.md` §4.2.
+- Belum selesai / utang teknis: Suite pengujian Phase 3 (`P3-T9`).
+- Hasil lint / typecheck / test: `npm run lint` lolos; `npm run typecheck` lolos.
+
 ## 2026-12-19 — P3-T4 & P3-T7 API dan UI CRUD Versi Kurikulum, CP, dan Referensi Kurikulum
 - Dikerjakan: Membuat seluruh route handler API untuk versi kurikulum (`/api/curriculum/versions`), CP (`/api/curriculum/versions/[id]/outcomes`, `/api/outcomes/[id]`), dan referensi (`/api/curriculum/versions/[id]/references`, `/api/curriculum/references/[id]`) dengan proteksi data resmi read-only (`403 FORBIDDEN`) dan konflik CP yang masih dipakai TP (`409 CONFLICT`), serta halaman `/curriculum` (`CurriculumHubClient`).
 - File utama yang diubah: `src/lib/curriculum-error.ts`, `src/app/api/curriculum/**`, `src/app/api/outcomes/[id]/route.ts`, `src/modules/curriculum-hub/components/curriculum-hub-client.tsx`, `src/app/(dashboard)/curriculum/page.tsx`, `docs/PROGRESS.md`, `docs/DEVELOPMENT-LOG.md`.
