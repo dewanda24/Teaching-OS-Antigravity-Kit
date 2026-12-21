@@ -117,18 +117,18 @@ export async function buildProjectContextFromDb(
     listObjectivesByProject(supabase, userId, project.id).catch(() => []),
     project.curriculum_version_id
       ? listOutcomesByVersion(
-          supabase,
-          userId,
-          project.curriculum_version_id,
-          { phase: project.phase }
-        ).catch(() => [])
+        supabase,
+        userId,
+        project.curriculum_version_id,
+        { phase: project.phase }
+      ).catch(() => [])
       : Promise.resolve([]),
     project.curriculum_version_id
       ? listReferencesByVersion(
-          supabase,
-          userId,
-          project.curriculum_version_id
-        ).catch(() => [])
+        supabase,
+        userId,
+        project.curriculum_version_id
+      ).catch(() => [])
       : Promise.resolve([]),
   ]);
 
@@ -304,11 +304,11 @@ export async function generateAIDraft(
   // 5 & 6. Panggil provider dengan 1x retry otomatis jika output tidak lolos schema Zod
   let structuredResult:
     | {
-        data: unknown;
-        provider: string;
-        model: string;
-        tokenUsage?: AITokenUsage;
-      }
+      data: unknown;
+      provider: string;
+      model: string;
+      tokenUsage?: AITokenUsage;
+    }
     | null = null;
   let lastError: unknown = null;
 
@@ -584,6 +584,36 @@ export async function approveAIGeneration(
       throw new AIServiceError(
         "VALIDATION_ERROR",
         "target_assessment_id wajib diisi untuk menerapkan soal hasil AI."
+      );
+    }
+
+    // Pastikan asesmen target milik user DAN berasal dari proyek/modul yang sama dengan generasi AI
+    const { data: targetAssessment, error: targetAssessmentError } =
+      await supabase
+        .from("assessments")
+        .select("id, project_id, module_id")
+        .eq("id", targetAssessmentId)
+        .maybeSingle();
+
+    if (targetAssessmentError) throw targetAssessmentError;
+    const assessmentRow = targetAssessment as {
+      id: string;
+      project_id: string;
+      module_id: string;
+    } | null;
+
+    if (!assessmentRow) {
+      throw new AIServiceError("NOT_FOUND", "Asesmen target tidak ditemukan.");
+    }
+
+    if (
+      assessmentRow.project_id !== generation.project_id ||
+      (generation.module_id &&
+        assessmentRow.module_id !== generation.module_id)
+    ) {
+      throw new AIServiceError(
+        "VALIDATION_ERROR",
+        "Asesmen target harus berasal dari proyek dan modul yang sama dengan hasil generasi AI."
       );
     }
 

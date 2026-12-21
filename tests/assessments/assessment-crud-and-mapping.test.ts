@@ -328,6 +328,54 @@ describe("Assessment Lab CRUD, Scoring, Rubric, Mapping, & AI Approval (P7-T7)",
       approveAIGeneration(supabase, USER_A, GEN_AI_ITEMS)
     ).rejects.toThrow(AIServiceError);
 
+    // Gagal jika targetAssessmentId berasal dari proyek lain milik user yang sama
+    const OTHER_PROJECT_A = "aaaaaaaa-1111-4111-8111-000000000099";
+    const OTHER_MODULE_A = "bbbbbbbb-1111-4111-8111-000000000099";
+    const OTHER_ASSESSMENT_A = "cccccccc-1111-4111-8111-000000000099";
+    await supabase.from("projects").insert({
+      id: OTHER_PROJECT_A,
+      user_id: USER_A,
+      name: "Proyek A Lain",
+      education_level: "SMA",
+      phase: "E",
+      grade: "X",
+      subject: "Informatika",
+      topic: "Algoritma",
+      allocation_minutes: 90,
+      status: "draft",
+      deleted_at: null,
+    });
+    await supabase.from("modules").insert({
+      id: OTHER_MODULE_A,
+      project_id: OTHER_PROJECT_A,
+      title: "Modul A Lain",
+      status: "draft",
+      version_number: 1,
+      deleted_at: null,
+    });
+    await supabase.from("assessments").insert({
+      id: OTHER_ASSESSMENT_A,
+      project_id: OTHER_PROJECT_A,
+      module_id: OTHER_MODULE_A,
+      title: "Asesmen Proyek Lain",
+      assessment_type: "formative",
+      description: null,
+    });
+
+    await expect(
+      approveAIGeneration(supabase, USER_A, GEN_AI_ITEMS, undefined, {
+        targetAssessmentId: OTHER_ASSESSMENT_A,
+      })
+    ).rejects.toMatchObject({ code: "VALIDATION_ERROR" });
+
+    // Pastikan tidak ada item yang sempat masuk ke asesmen proyek lain
+    const otherCheck = await listAssessmentsByModule(
+      supabase,
+      USER_A,
+      OTHER_MODULE_A
+    );
+    expect(otherCheck.assessments[0].items).toHaveLength(0);
+
     const result = await approveAIGeneration(
       supabase,
       USER_A,

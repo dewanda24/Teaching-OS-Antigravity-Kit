@@ -198,7 +198,8 @@ export async function renderModuleToPdf(
   }
 
   function drawSectionHeading(numberLabel: string, title: string) {
-    ensureSpace(32);
+    // Pastikan heading tidak tertinggal sendiri di dasar halaman (orphan heading)
+    ensureSpace(72);
     y -= 10;
     const size = template.fonts.heading1SizePt;
     drawWrappedLines(`${numberLabel} ${title}`, {
@@ -216,9 +217,27 @@ export async function renderModuleToPdf(
     y -= 8;
   }
 
-  function drawKeyValueTable(headers: string[], rows: string[][]) {
+  function drawKeyValueTable(
+    headers: string[],
+    rows: string[][],
+    columnRatios?: number[]
+  ) {
     const colCount = Math.max(headers.length, 1);
-    const colWidth = contentWidth / colCount;
+    const ratioSum =
+      columnRatios && columnRatios.length === colCount
+        ? columnRatios.reduce((a, b) => a + b, 0)
+        : 0;
+    const colWidths =
+      columnRatios && columnRatios.length === colCount && ratioSum > 0
+        ? columnRatios.map((r) => (r / ratioSum) * contentWidth)
+        : Array.from({ length: colCount }, () => contentWidth / colCount);
+    const colOffsets: number[] = [];
+    let runningX = marginLeft;
+    for (const w of colWidths) {
+      colOffsets.push(runningX);
+      runningX += w;
+    }
+
     const fontSize = template.fonts.bodySizePt - 1;
     const cellPad = 5;
     const lineHeight = fontSize * 1.35;
@@ -237,9 +256,14 @@ export async function renderModuleToPdf(
     });
     headers.forEach((h, i) => {
       const text = sanitizeWinAnsi(h);
-      const cellLines = wrapText(text, fontBold, fontSize, colWidth - cellPad * 2);
+      const cellLines = wrapText(
+        text,
+        fontBold,
+        fontSize,
+        colWidths[i] - cellPad * 2
+      );
       page.drawText(cellLines[0] ?? "", {
-        x: marginLeft + i * colWidth + cellPad,
+        x: colOffsets[i] + cellPad,
         y: y - cellPad - fontSize,
         size: fontSize,
         font: fontBold,
@@ -247,8 +271,8 @@ export async function renderModuleToPdf(
       });
       if (i > 0) {
         page.drawLine({
-          start: { x: marginLeft + i * colWidth, y },
-          end: { x: marginLeft + i * colWidth, y: y - headerHeight },
+          start: { x: colOffsets[i], y },
+          end: { x: colOffsets[i], y: y - headerHeight },
           thickness: 0.5,
           color: borderColor,
         });
@@ -259,7 +283,12 @@ export async function renderModuleToPdf(
     // Body rows
     for (const row of rows) {
       const wrappedCols = headers.map((_, i) =>
-        wrapText(row[i] || "-", fontRegular, fontSize, colWidth - cellPad * 2)
+        wrapText(
+          row[i] || "-",
+          fontRegular,
+          fontSize,
+          colWidths[i] - cellPad * 2
+        )
       );
       const maxLines = Math.max(1, ...wrappedCols.map((c) => c.length));
       const rowHeight = maxLines * lineHeight + cellPad * 2;
@@ -282,8 +311,8 @@ export async function renderModuleToPdf(
       wrappedCols.forEach((lines, i) => {
         if (i > 0) {
           page.drawLine({
-            start: { x: marginLeft + i * colWidth, y },
-            end: { x: marginLeft + i * colWidth, y: y - rowHeight },
+            start: { x: colOffsets[i], y },
+            end: { x: colOffsets[i], y: y - rowHeight },
             thickness: 0.5,
             color: borderColor,
           });
@@ -291,7 +320,7 @@ export async function renderModuleToPdf(
         lines.forEach((line, li) => {
           if (line) {
             page.drawText(line, {
-              x: marginLeft + i * colWidth + cellPad,
+              x: colOffsets[i] + cellPad,
               y: y - cellPad - fontSize - li * lineHeight,
               size: fontSize,
               font: fontRegular,
@@ -443,7 +472,8 @@ export async function renderModuleToPdf(
       ["Alokasi Waktu", `${docModel.metadata.allocation_minutes} menit`],
       ["Model Pembelajaran", docModel.metadata.learning_model],
       ["Versi Modul", `v${docModel.metadata.module_version}`],
-    ]
+    ],
+    [0.34, 0.66]
   );
 
   let secIdx = 1;
@@ -451,7 +481,8 @@ export async function renderModuleToPdf(
     drawSectionHeading(`${secIdx}.`, "Daftar Tujuan Pembelajaran (TP)");
     drawKeyValueTable(
       ["Kode TP", "Deskripsi Tujuan Pembelajaran"],
-      docModel.objectives.map((o) => [o.code, o.description])
+      docModel.objectives.map((o) => [o.code, o.description]),
+      [0.2, 0.8]
     );
     secIdx += 1;
   }
@@ -485,7 +516,8 @@ export async function renderModuleToPdf(
         `${a.title}: ${a.instructions}`,
         `${a.duration_minutes} mnt`,
         a.tp_codes.join(", ") || "-",
-      ])
+      ]),
+      [0.07, 0.14, 0.49, 0.13, 0.17]
     );
     secIdx += 1;
   }
@@ -514,17 +546,22 @@ export async function renderModuleToPdf(
               ? `${q.question} (Opsi: ${q.options.join(" | ")})`
               : q.question,
             `${q.answer_key || "-"} | Skor ${q.score} (${q.tp_codes.join(", ") || "-"})`,
-          ])
+          ]),
+          [0.07, 0.15, 0.47, 0.31]
         );
       }
       if (asm.rubric && asm.rubric.criteria.length > 0) {
-        drawWrappedLines(`Rubrik: ${asm.rubric.title}`, {
+        const rubricHeading = /^rubrik\b/i.test(asm.rubric.title.trim())
+          ? asm.rubric.title.trim()
+          : `Rubrik: ${asm.rubric.title.trim()}`;
+        drawWrappedLines(rubricHeading, {
           font: fontBold,
           afterSpace: 2,
         });
         drawKeyValueTable(
           ["Kriteria", "Bobot", "Level & Deskriptor"],
-          asm.rubric.criteria.map((c) => [c.name, c.weight, c.levels.join(" | ")])
+          asm.rubric.criteria.map((c) => [c.name, c.weight, c.levels.join(" | ")]),
+          [0.24, 0.12, 0.64]
         );
       }
     }

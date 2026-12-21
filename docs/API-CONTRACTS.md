@@ -60,7 +60,7 @@ Setiap perubahan API WAJIB memperbarui file ini (Technical Governance).
   - Server membangun konteks dari database (bukan dari klien) agar tidak bisa dipalsukan.
   - Output: `{ generation_id, content, validation_status, approval_status: "pending" }`
   - **Tidak menulis ke section/dokumen final.**
-- `POST /api/ai/generations/[id]/approve` — body: opsional `edited_content` (dan target id bila relevan). Baru di sini konten diterapkan ke target sesuai `generation_type` (`module_sections` untuk `module_section`, `assessment_items` untuk `assessment_items`, `activities` untuk `activities`). Jika target berupa `module_section` yang sudah `approved`, buat `module_versions` snapshot dulu.
+- `POST /api/ai/generations/[id]/approve` — body: opsional `edited_content` dan `target_assessment_id` (wajib untuk `generation_type = assessment_items`; server memverifikasi asesmen target berasal dari `project_id`/`module_id` yang sama dengan generasi AI). Baru di sini konten diterapkan ke target sesuai `generation_type` (`module_sections` untuk `module_section`, `assessment_items` berstatus `draft` untuk `assessment_items`, `activities` untuk `activities`). Jika target berupa `module_section` yang sudah `approved`, buat `module_versions` snapshot dulu.
 - `POST /api/ai/generations/[id]/reject`
 - `GET /api/projects/[id]/ai-generations` — riwayat.
 

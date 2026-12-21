@@ -515,7 +515,9 @@ export async function renderModuleToDocx(
             spacing: { before: 80, after: 40 },
             children: [
               new TextRun({
-                text: `Rubrik: ${asm.rubric.title}`,
+                text: /^rubrik\b/i.test(asm.rubric.title.trim())
+                  ? asm.rubric.title.trim()
+                  : `Rubrik: ${asm.rubric.title.trim()}`,
                 bold: true,
                 size: ptToHalfPt(template.fonts.bodySizePt),
                 font: template.fonts.docxFamily,

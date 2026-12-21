@@ -111,10 +111,10 @@ Prasyarat: Phase 1–4 DONE. Baca docs/AI-GUIDELINES.md. Konfirmasi provider ke 
 
 - —
 
-## Backlog / Temuan Audit Phase 1–7 (disimpan untuk dibereskan di Phase 10 / sebelum rilis)
+## Backlog / Temuan Audit Phase 1–7 (status terkini)
 1. **`.env.local` belum tersedia di workspace** — pemilik perlu mengisi kredensial Supabase & `AI_API_KEY` lokal sebelum uji live/E2E (`P10-T1`).
-2. **Validasi lintas-proyek `target_assessment_id` di `approveAIGeneration()` (`P7-T6`)** — pastikan asesmen target berasal dari `project_id`/`module_id` yang sama dengan `ai_generations` sebelum loop insert butir soal (`src/services/ai/generators/generation.service.ts`).
-3. **Verifikasi ulang `npm run build`** — gagal pada Phase 6 karena akses offline ke Google Fonts (`Inter`); uji kembali saat online atau pertimbangkan self-host font.
-4. **Supabase Performance Advisors (`P10-T2`)** — 18 `WARN` `auth_rls_initplan` (`auth.<fn>()` → `(select auth.<fn>())` di policy RLS) & 6 `INFO` `unindexed_foreign_keys` (serta 10 `WARN` `SECURITY DEFINER` yang disengaja untuk `authenticated`, `anon` sudah di-revoke).
-5. **Uji live & E2E (`P10-T1`)** — semua 16 suite test saat ini memakai in-memory `mock-supabase.ts`; perlu E2E penuh kasus "Variabel Informatika" melawan DB/Auth/AI nyata.
-6. **Housekeeping minor (`P10-T3`/`P10-T4`)** — cabang `activities` di `approveAIGeneration()` belum auto-insert ke `activities` (bila dibutuhkan nanti), warning ESM pada `vitest.config.ts`, normalisasi LF/CRLF via `.gitattributes`, rename nama tampilan Supabase (`sagaya_exam` → `teaching-os`) di Dashboard, dan pembaruan dokumentasi `target_assessment_id` di `docs/API-CONTRACTS.md`.
+2. ~~**Validasi lintas-proyek `target_assessment_id` di `approveAIGeneration()` (`P7-T6`)**~~ — **SELESAI** (`generation.service.ts` + test penolakan lintas proyek).
+3. ~~**Verifikasi ulang `npm run build` & polish visual PDF**~~ — kompilasi `src/` lolos dengan Google Fonts `Inter`; 3 polish visual PDF (orphan heading, lebar kolom tabel, duplikasi `"Rubrik:"`) **SELESAI**.
+4. ~~**Supabase Performance Advisors (`auth_rls_initplan` & `unindexed_foreign_keys`)**~~ — **SELESAI** lewat migration `0012_rls_and_fk_optimizations.sql` (10 `WARN` `SECURITY DEFINER` tetap disengaja untuk `authenticated`, `anon` di-revoke).
+5. **Uji live & E2E (`P10-T1`)** — test E2E mock `tests/e2e/variabel-workflow.test.ts` sudah lolos; tinggal uji live melawan DB/Auth/AI nyata setelah `.env.local` terisi.
+6. **Housekeeping minor (`P10-T3`/`P10-T4`)** — cabang `activities` di `approveAIGeneration()` belum auto-insert ke `activities` (bila dibutuhkan nanti), warning ESM pada `vitest.config.ts`, normalisasi LF/CRLF via `.gitattributes`, dan rename nama tampilan Supabase (`sagaya_exam` → `teaching-os`) di Dashboard. (`target_assessment_id` sudah didokumentasikan di `docs/API-CONTRACTS.md`.)
