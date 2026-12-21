@@ -18,7 +18,6 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -36,11 +35,8 @@ const ACTIVE_NAV_ITEMS = [
   { href: "/modules", label: "Module Builder", icon: FileText },
   { href: "/learning-designer", label: "Learning Designer", icon: Sparkles },
   { href: "/assessment-lab", label: "Assessment Lab", icon: ClipboardCheck },
+  { href: "/module-auditor", label: "Module Auditor", icon: ShieldCheck },
   { href: "/settings", label: "Pengaturan", icon: Settings },
-] as const;
-
-const UPCOMING_MODULES = [
-  { label: "Module Auditor", icon: ShieldCheck },
 ] as const;
 
 export function DashboardShell({
@@ -123,27 +119,6 @@ export function DashboardShell({
               </Link>
             );
           })}
-        </div>
-
-        <div className="space-y-1">
-          <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Modul Pembelajaran
-          </p>
-          {UPCOMING_MODULES.map(({ label, icon: Icon }) => (
-            <div
-              key={label}
-              aria-disabled="true"
-              className="flex items-center justify-between gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground"
-            >
-              <span className="inline-flex items-center gap-3">
-                <Icon className="size-4 shrink-0 opacity-70" aria-hidden="true" />
-                <span>{label}</span>
-              </span>
-              <Badge variant="muted" className="text-[10px]">
-                Segera hadir
-              </Badge>
-            </div>
-          ))}
         </div>
       </nav>
 

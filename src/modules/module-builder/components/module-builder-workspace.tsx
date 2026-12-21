@@ -577,6 +577,12 @@ export function ModuleBuilderWorkspace({
                 Susun Asesmen
               </Link>
             </Button>
+
+            <Button asChild size="sm" variant="outline">
+              <Link href={`/modules/${moduleData.id}/audit`}>
+                Audit Modul
+              </Link>
+            </Button>
           </div>
         </div>
       </header>
