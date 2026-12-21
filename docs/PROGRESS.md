@@ -5,7 +5,7 @@ Hanya SATU task yang boleh berstatus `IN PROGRESS` dalam satu waktu.
 
 Status: `TODO` · `IN PROGRESS` · `REVIEW` · `DONE` · `BLOCKED`
 
-**Task aktif saat ini:** P8-T1
+**Task aktif saat ini:** P9-T1
 
 Urutan phase mengikuti docs/ARCHITECTURE.md bagian 9. Jangan melompati phase.
 Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
@@ -82,11 +82,11 @@ Prasyarat: Phase 1–4 DONE. Baca docs/AI-GUIDELINES.md. Konfirmasi provider ke 
 - [x] **P7-T7** `DONE` Test assessment mapping
 
 ## Phase 8 — Module Auditor
-- [ ] **P8-T1** `TODO` Migration `audits` + RLS
-- [ ] **P8-T2** `TODO` Rule engine + RULE-001 s/d RULE-007 (satu rule satu test)
-- [ ] **P8-T3** `TODO` `POST /api/modules/[id]/audit`
-- [ ] **P8-T4** `TODO` UI temuan: severity, penjelasan, rekomendasi, tombol ke bagian terkait
-- [ ] **P8-T5** `TODO` Status penyelesaian temuan
+- [x] **P8-T1** `DONE` Migration `audits` + RLS
+- [x] **P8-T2** `DONE` Rule engine + RULE-001 s/d RULE-007 (satu rule satu test)
+- [x] **P8-T3** `DONE` `POST /api/modules/[id]/audit`
+- [x] **P8-T4** `DONE` UI temuan: severity, penjelasan, rekomendasi, tombol ke bagian terkait
+- [x] **P8-T5** `DONE` Status penyelesaian temuan
 
 ## Phase 9 — Document Engine
 - [ ] **P9-T1** `TODO` Migration `document_exports` + Supabase Storage + RLS storage
@@ -110,3 +110,11 @@ Prasyarat: Phase 1–4 DONE. Baca docs/AI-GUIDELINES.md. Konfirmasi provider ke 
 (Agent menulis pertanyaan yang butuh keputusan pemilik di sini, bukan menebak.)
 
 - —
+
+## Backlog / Temuan Audit Phase 1–7 (disimpan untuk dibereskan di Phase 10 / sebelum rilis)
+1. **`.env.local` belum tersedia di workspace** — pemilik perlu mengisi kredensial Supabase & `AI_API_KEY` lokal sebelum uji live/E2E (`P10-T1`).
+2. **Validasi lintas-proyek `target_assessment_id` di `approveAIGeneration()` (`P7-T6`)** — pastikan asesmen target berasal dari `project_id`/`module_id` yang sama dengan `ai_generations` sebelum loop insert butir soal (`src/services/ai/generators/generation.service.ts`).
+3. **Verifikasi ulang `npm run build`** — gagal pada Phase 6 karena akses offline ke Google Fonts (`Inter`); uji kembali saat online atau pertimbangkan self-host font.
+4. **Supabase Performance Advisors (`P10-T2`)** — 18 `WARN` `auth_rls_initplan` (`auth.<fn>()` → `(select auth.<fn>())` di policy RLS) & 6 `INFO` `unindexed_foreign_keys` (serta 10 `WARN` `SECURITY DEFINER` yang disengaja untuk `authenticated`, `anon` sudah di-revoke).
+5. **Uji live & E2E (`P10-T1`)** — semua 16 suite test saat ini memakai in-memory `mock-supabase.ts`; perlu E2E penuh kasus "Variabel Informatika" melawan DB/Auth/AI nyata.
+6. **Housekeeping minor (`P10-T3`/`P10-T4`)** — cabang `activities` di `approveAIGeneration()` belum auto-insert ke `activities` (bila dibutuhkan nanti), warning ESM pada `vitest.config.ts`, normalisasi LF/CRLF via `.gitattributes`, rename nama tampilan Supabase (`sagaya_exam` → `teaching-os`) di Dashboard, dan pembaruan dokumentasi `target_assessment_id` di `docs/API-CONTRACTS.md`.

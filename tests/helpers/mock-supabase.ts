@@ -26,6 +26,7 @@ export interface MockDbTables {
   assessment_items?: Row[];
   assessment_objectives?: Row[];
   rubrics?: Row[];
+  audits?: Row[];
   ai_generations?: Row[];
   ai_usage_daily?: Row[];
 }
@@ -77,6 +78,7 @@ export function createMockSupabaseClient(
       ? [...initial.assessment_objectives]
       : undefined,
     rubrics: initial.rubrics ? [...initial.rubrics] : undefined,
+    audits: initial.audits ? [...initial.audits] : undefined,
     ai_generations: initial.ai_generations
       ? [...initial.ai_generations]
       : undefined,
