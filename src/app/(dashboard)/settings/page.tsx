@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
 import { ProfileForm } from "@/modules/foundation/components/profile-form";
+import { SchoolLogoUploader } from "@/modules/foundation/components/school-logo-uploader";
+import { getSchoolLogoSignedUrl } from "@/services/document/document.service";
 import { getProfileByUserId } from "@/services/profiles/profile.service";
 import { getAuthenticatedUser } from "@/services/supabase/server";
 
@@ -10,6 +12,7 @@ export default async function SettingsPage() {
   }
 
   let loadError: string | null = null;
+  let schoolLogoUrl: string | null = null;
   let initialValues = {
     full_name:
       typeof user.user_metadata?.full_name === "string"
@@ -35,6 +38,10 @@ export default async function SettingsPage() {
         teacher_nip: profile.teacher_nip ?? "",
         principal_name: profile.principal_name ?? "",
       };
+      schoolLogoUrl = await getSchoolLogoSignedUrl(
+        supabase,
+        profile.school_logo_path
+      );
     }
   } catch {
     loadError =
@@ -61,6 +68,8 @@ export default async function SettingsPage() {
           {loadError}
         </div>
       ) : null}
+
+      <SchoolLogoUploader initialLogoUrl={schoolLogoUrl} />
 
       <ProfileForm email={user.email ?? ""} initialValues={initialValues} />
     </div>

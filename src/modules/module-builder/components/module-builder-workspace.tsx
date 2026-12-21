@@ -583,6 +583,12 @@ export function ModuleBuilderWorkspace({
                 Audit Modul
               </Link>
             </Button>
+
+            <Button asChild size="sm">
+              <Link href={`/modules/${moduleData.id}/export`}>
+                Pratinjau & Ekspor
+              </Link>
+            </Button>
           </div>
         </div>
       </header>
