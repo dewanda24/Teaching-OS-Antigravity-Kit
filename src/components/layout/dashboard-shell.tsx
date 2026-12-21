@@ -34,11 +34,11 @@ const ACTIVE_NAV_ITEMS = [
   { href: "/projects", label: "Proyek Saya", icon: FolderKanban },
   { href: "/curriculum", label: "Curriculum Hub", icon: BookOpen },
   { href: "/modules", label: "Module Builder", icon: FileText },
+  { href: "/learning-designer", label: "Learning Designer", icon: Sparkles },
   { href: "/settings", label: "Pengaturan", icon: Settings },
 ] as const;
 
 const UPCOMING_MODULES = [
-  { label: "Learning Designer", icon: Sparkles },
   { label: "Assessment Lab", icon: ClipboardCheck },
   { label: "Module Auditor", icon: ShieldCheck },
 ] as const;

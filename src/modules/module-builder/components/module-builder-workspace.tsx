@@ -565,6 +565,12 @@ export function ModuleBuilderWorkspace({
               <Copy className="size-4" />
               {duplicating ? "Menduplikasi..." : "Duplikasi"}
             </Button>
+
+            <Button asChild size="sm" variant="secondary">
+              <Link href={`/modules/${moduleData.id}/activities`}>
+                Rancang Aktivitas
+              </Link>
+            </Button>
           </div>
         </div>
       </header>
