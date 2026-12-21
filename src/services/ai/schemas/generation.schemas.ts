@@ -39,6 +39,7 @@ export const generateModuleRequestSchema = z
 
 export const approveGenerationRequestSchema = z.object({
   edited_content: z.unknown().optional(),
+  target_assessment_id: z.string().uuid("ID asesmen target tidak valid.").optional(),
 });
 
 export interface ModuleSectionAIOutput {

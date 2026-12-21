@@ -7,6 +7,10 @@ import {
   type SectionType,
 } from "@/schemas/module";
 import {
+  createAssessmentItem,
+  replaceItemObjectives,
+} from "@/services/assessments/assessment.service";
+import {
   listObjectivesByProject,
   listOutcomesByVersion,
   listReferencesByVersion,
@@ -489,10 +493,12 @@ export async function approveAIGeneration(
   supabase: SupabaseClient,
   userId: string,
   generationId: string,
-  editedContent?: unknown
+  editedContent?: unknown,
+  options?: { targetAssessmentId?: string }
 ): Promise<{
   generation: AIGenerationRecord;
   applied_section_id: string | null;
+  applied_item_ids: string[];
   snapshot_created: boolean;
 }> {
   const generation = await getOwnedGenerationOrThrow(
@@ -516,6 +522,7 @@ export async function approveAIGeneration(
   }
 
   let appliedSectionId: string | null = null;
+  const appliedItemIds: string[] = [];
   let snapshotCreated = false;
 
   if (generation.generation_type === "module_section") {
@@ -571,6 +578,68 @@ export async function approveAIGeneration(
       status: "draft",
     });
     appliedSectionId = targetSection.id;
+  } else if (generation.generation_type === "assessment_items") {
+    const targetAssessmentId = options?.targetAssessmentId;
+    if (!targetAssessmentId) {
+      throw new AIServiceError(
+        "VALIDATION_ERROR",
+        "target_assessment_id wajib diisi untuk menerapkan soal hasil AI."
+      );
+    }
+
+    const payloadCandidate =
+      editedContent !== undefined ? editedContent : generation.output_data;
+    const parsedItems =
+      generatedAssessmentItemsOutputSchema.safeParse(payloadCandidate);
+
+    if (!parsedItems.success) {
+      throw new AIServiceError(
+        "VALIDATION_ERROR",
+        "Daftar soal hasil AI tidak sesuai schema.",
+        parsedItems.error.issues
+      );
+    }
+
+    const projectObjectives = await listObjectivesByProject(
+      supabase,
+      userId,
+      generation.project_id
+    );
+    const tpCodeToId = new Map(
+      projectObjectives.map((obj) => [obj.code, obj.id])
+    );
+
+    for (const generatedItem of parsedItems.data.items) {
+      const createdItem = await createAssessmentItem(
+        supabase,
+        userId,
+        targetAssessmentId,
+        {
+          question_type: generatedItem.question_type,
+          question: generatedItem.question,
+          options: generatedItem.options ?? null,
+          answer_key: generatedItem.answer_key,
+          explanation: generatedItem.explanation,
+          score: generatedItem.score,
+          approval_status: "draft",
+        }
+      );
+
+      const mappedObjectiveIds = generatedItem.tp_codes
+        .map((code) => tpCodeToId.get(code))
+        .filter((id): id is string => Boolean(id));
+
+      if (mappedObjectiveIds.length > 0) {
+        await replaceItemObjectives(
+          supabase,
+          userId,
+          createdItem.id,
+          mappedObjectiveIds
+        );
+      }
+
+      appliedItemIds.push(createdItem.id);
+    }
   }
 
   const nextApprovalStatus =
@@ -589,6 +658,7 @@ export async function approveAIGeneration(
   return {
     generation: updatedGen as AIGenerationRecord,
     applied_section_id: appliedSectionId,
+    applied_item_ids: appliedItemIds,
     snapshot_created: snapshotCreated,
   };
 }

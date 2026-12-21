@@ -4,6 +4,7 @@ const PROTECTED_PREFIXES = [
   "/curriculum",
   "/modules",
   "/learning-designer",
+  "/assessment-lab",
   "/settings",
 ] as const;
 const AUTH_ONLY_PATHS = ["/login", "/register", "/forgot-password"] as const;

@@ -35,11 +35,11 @@ const ACTIVE_NAV_ITEMS = [
   { href: "/curriculum", label: "Curriculum Hub", icon: BookOpen },
   { href: "/modules", label: "Module Builder", icon: FileText },
   { href: "/learning-designer", label: "Learning Designer", icon: Sparkles },
+  { href: "/assessment-lab", label: "Assessment Lab", icon: ClipboardCheck },
   { href: "/settings", label: "Pengaturan", icon: Settings },
 ] as const;
 
 const UPCOMING_MODULES = [
-  { label: "Assessment Lab", icon: ClipboardCheck },
   { label: "Module Auditor", icon: ShieldCheck },
 ] as const;
 

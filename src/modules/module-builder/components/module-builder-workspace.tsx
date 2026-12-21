@@ -571,6 +571,12 @@ export function ModuleBuilderWorkspace({
                 Rancang Aktivitas
               </Link>
             </Button>
+
+            <Button asChild size="sm" variant="outline">
+              <Link href={`/modules/${moduleData.id}/assessments`}>
+                Susun Asesmen
+              </Link>
+            </Button>
           </div>
         </div>
       </header>

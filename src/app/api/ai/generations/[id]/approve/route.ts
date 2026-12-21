@@ -55,7 +55,8 @@ export async function POST(request: Request, context: RouteContext) {
       supabase,
       user.id,
       parsedId.data,
-      parsed.data.edited_content
+      parsed.data.edited_content,
+      { targetAssessmentId: parsed.data.target_assessment_id }
     );
     return apiSuccess(result);
   } catch (error) {
