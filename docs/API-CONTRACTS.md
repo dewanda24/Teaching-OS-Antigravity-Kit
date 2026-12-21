@@ -19,7 +19,8 @@ Setiap perubahan API WAJIB memperbarui file ini (Technical Governance).
 
 ## 4.0 Profile
 - `GET /api/profile` — ambil profil dan identitas sekolah pengguna yang sedang login.
-- `PATCH /api/profile` — perbarui `full_name`, `institution`, `subject`, `school_name`, `school_address`, `teacher_nip`, `principal_name` (dan `school_logo_path` setelah fitur unggah logo tersedia).
+- `PATCH /api/profile` — perbarui `full_name`, `institution`, `subject`, `school_name`, `school_address`, `teacher_nip`, `principal_name`.
+- `GET/POST/DELETE /api/profile/logo` — ambil signed URL, unggah (multipart `file`, PNG/JPEG/WebP maks 2 MB ke bucket private `school-assets`), atau hapus logo sekolah.
 
 ## 4.1 Project
 - `POST /api/projects` — body: `name`, `education_level`, `phase`, `grade`, `subject`, `topic`,
@@ -77,4 +78,5 @@ Setiap perubahan API WAJIB memperbarui file ini (Technical Governance).
 ## 4.7 Document
 - `POST /api/modules/[id]/export` — body: `{ "format": "docx" | "pdf" }` → `{ export_id, status, download_url }`
   (signed URL berumur pendek; dibuat ulang lewat `GET /api/exports/[id]/download`).
-- `GET /api/modules/[id]/preview` — data untuk pratinjau (HTML atau struktur dokumen).
+- `GET /api/modules/[id]/exports` — riwayat ekspor modul (`?limit`, default 20, maks 100).
+- `GET /api/modules/[id]/preview` — data untuk pratinjau (struktur dokumen netral `TeachingModuleDocument`).

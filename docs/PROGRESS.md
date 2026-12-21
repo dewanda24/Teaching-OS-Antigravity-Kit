@@ -5,7 +5,7 @@ Hanya SATU task yang boleh berstatus `IN PROGRESS` dalam satu waktu.
 
 Status: `TODO` · `IN PROGRESS` · `REVIEW` · `DONE` · `BLOCKED`
 
-**Task aktif saat ini:** P9-T1
+**Task aktif saat ini:** P10-T1
 
 Urutan phase mengikuti docs/ARCHITECTURE.md bagian 9. Jangan melompati phase.
 Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
@@ -89,13 +89,13 @@ Prasyarat: Phase 1–4 DONE. Baca docs/AI-GUIDELINES.md. Konfirmasi provider ke 
 - [x] **P8-T5** `DONE` Status penyelesaian temuan
 
 ## Phase 9 — Document Engine
-- [ ] **P9-T1** `TODO` Migration `document_exports` + Supabase Storage + RLS storage
-- [ ] **P9-T2** `TODO` Struktur dokumen dari data modul (terpisah dari template dan rendering)
-- [ ] **P9-T3** `TODO` Ekspor DOCX (heading, tabel, header/footer, nomor halaman, margin)
-- [ ] **P9-T4** `TODO` Identitas sekolah di dokumen
-- [ ] **P9-T5** `TODO` Ekspor PDF
-- [ ] **P9-T6** `TODO` Pratinjau dokumen
-- [ ] **P9-T7** `TODO` Test ekspor DOCX/PDF + penanganan gagal
+- [x] **P9-T1** `DONE` Migration `document_exports` + Supabase Storage + RLS storage
+- [x] **P9-T2** `DONE` Struktur dokumen dari data modul (terpisah dari template dan rendering)
+- [x] **P9-T3** `DONE` Ekspor DOCX (heading, tabel, header/footer, nomor halaman, margin)
+- [x] **P9-T4** `DONE` Identitas sekolah di dokumen
+- [x] **P9-T5** `DONE` Ekspor PDF
+- [x] **P9-T6** `DONE` Pratinjau dokumen
+- [x] **P9-T7** `DONE` Test ekspor DOCX/PDF + penanganan gagal
 
 ## Phase 10 — Testing & Deployment
 - [ ] **P10-T1** `TODO` Test end-to-end kasus "Variabel Informatika" (PRD bagian 18)
