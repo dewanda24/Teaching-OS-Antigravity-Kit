@@ -22,7 +22,10 @@ export interface MockDbTables {
   learning_pathway_items?: Row[];
   activities?: Row[];
   activity_objectives?: Row[];
+  assessments?: Row[];
+  assessment_items?: Row[];
   assessment_objectives?: Row[];
+  rubrics?: Row[];
   ai_generations?: Row[];
   ai_usage_daily?: Row[];
 }
@@ -66,9 +69,14 @@ export function createMockSupabaseClient(
     activity_objectives: initial.activity_objectives
       ? [...initial.activity_objectives]
       : undefined,
+    assessments: initial.assessments ? [...initial.assessments] : undefined,
+    assessment_items: initial.assessment_items
+      ? [...initial.assessment_items]
+      : undefined,
     assessment_objectives: initial.assessment_objectives
       ? [...initial.assessment_objectives]
       : undefined,
+    rubrics: initial.rubrics ? [...initial.rubrics] : undefined,
     ai_generations: initial.ai_generations
       ? [...initial.ai_generations]
       : undefined,
@@ -139,6 +147,34 @@ export function createMockSupabaseClient(
             (r) =>
               r.activity_id === payload?.activity_id &&
               r.learning_objective_id === payload?.learning_objective_id
+          );
+          if (duplicate) {
+            return {
+              data: null,
+              count: null,
+              error: { code: "23505", message: "duplicate key value" },
+            };
+          }
+        }
+        // Simulasikan unique (assessment_item_id, learning_objective_id) pada assessment_objectives
+        if (tableName === "assessment_objectives") {
+          const duplicate = table.some(
+            (r) =>
+              r.assessment_item_id === payload?.assessment_item_id &&
+              r.learning_objective_id === payload?.learning_objective_id
+          );
+          if (duplicate) {
+            return {
+              data: null,
+              count: null,
+              error: { code: "23505", message: "duplicate key value" },
+            };
+          }
+        }
+        // Simulasikan unique (assessment_id) pada rubrics
+        if (tableName === "rubrics") {
+          const duplicate = table.some(
+            (r) => r.assessment_id === payload?.assessment_id
           );
           if (duplicate) {
             return {

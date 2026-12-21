@@ -5,7 +5,7 @@ Hanya SATU task yang boleh berstatus `IN PROGRESS` dalam satu waktu.
 
 Status: `TODO` · `IN PROGRESS` · `REVIEW` · `DONE` · `BLOCKED`
 
-**Task aktif saat ini:** P7-T1
+**Task aktif saat ini:** P8-T1
 
 Urutan phase mengikuti docs/ARCHITECTURE.md bagian 9. Jangan melompati phase.
 Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
@@ -73,13 +73,13 @@ Prasyarat: Phase 1–4 DONE. Baca docs/AI-GUIDELINES.md. Konfirmasi provider ke 
 - [x] **P6-T5** `DONE` Test activity mapping dan perhitungan durasi
 
 ## Phase 7 — Assessment Lab
-- [ ] **P7-T1** `TODO` Migration `assessments`, `assessment_items`, `assessment_objectives`, `rubrics` + RLS
-- [ ] **P7-T2** `TODO` CRUD asesmen + butir soal (pilihan ganda, uraian dulu)
-- [ ] **P7-T3** `TODO` Kunci jawaban, pembahasan, skor
-- [ ] **P7-T4** `TODO` Rubrik
-- [ ] **P7-T5** `TODO` Mapping soal ↔ TP
-- [ ] **P7-T6** `TODO` Generate soal dengan AI (memakai pipeline Phase 5)
-- [ ] **P7-T7** `TODO` Test assessment mapping
+- [x] **P7-T1** `DONE` Migration `assessments`, `assessment_items`, `assessment_objectives`, `rubrics` + RLS
+- [x] **P7-T2** `DONE` CRUD asesmen + butir soal (pilihan ganda, uraian dulu)
+- [x] **P7-T3** `DONE` Kunci jawaban, pembahasan, skor
+- [x] **P7-T4** `DONE` Rubrik
+- [x] **P7-T5** `DONE` Mapping soal ↔ TP
+- [x] **P7-T6** `DONE` Generate soal dengan AI (memakai pipeline Phase 5)
+- [x] **P7-T7** `DONE` Test assessment mapping
 
 ## Phase 8 — Module Auditor
 - [ ] **P8-T1** `TODO` Migration `audits` + RLS
