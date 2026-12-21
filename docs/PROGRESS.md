@@ -5,7 +5,7 @@ Hanya SATU task yang boleh berstatus `IN PROGRESS` dalam satu waktu.
 
 Status: `TODO` · `IN PROGRESS` · `REVIEW` · `DONE` · `BLOCKED`
 
-**Task aktif saat ini:** P6-T1
+**Task aktif saat ini:** P7-T1
 
 Urutan phase mengikuti docs/ARCHITECTURE.md bagian 9. Jangan melompati phase.
 Task di bawah adalah usulan pemecahan; pemilik proyek boleh mengubahnya.
@@ -66,11 +66,11 @@ Prasyarat: Phase 1–4 DONE. Baca docs/AI-GUIDELINES.md. Konfirmasi provider ke 
 - [x] **P5-T9** `DONE` Validator pedagogis (AI-GUIDELINES §5) + fixture golden case "Variabel" di `tests/fixtures/`
 
 ## Phase 6 — Learning Designer
-- [ ] **P6-T1** `TODO` Migration `activities`, `activity_objectives` + RLS
-- [ ] **P6-T2** `TODO` CRUD aktivitas + urutan (drag atau tombol naik/turun)
-- [ ] **P6-T3** `TODO` Durasi + hitung total vs alokasi waktu proyek
-- [ ] **P6-T4** `TODO` Mapping aktivitas ↔ TP
-- [ ] **P6-T5** `TODO` Test activity mapping dan perhitungan durasi
+- [x] **P6-T1** `DONE` Migration `activities`, `activity_objectives` + RLS
+- [x] **P6-T2** `DONE` CRUD aktivitas + urutan (drag atau tombol naik/turun)
+- [x] **P6-T3** `DONE` Durasi + hitung total vs alokasi waktu proyek
+- [x] **P6-T4** `DONE` Mapping aktivitas ↔ TP
+- [x] **P6-T5** `DONE` Test activity mapping dan perhitungan durasi
 
 ## Phase 7 — Assessment Lab
 - [ ] **P7-T1** `TODO` Migration `assessments`, `assessment_items`, `assessment_objectives`, `rubrics` + RLS

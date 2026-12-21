@@ -20,6 +20,7 @@ export interface MockDbTables {
   learning_objectives?: Row[];
   learning_pathways?: Row[];
   learning_pathway_items?: Row[];
+  activities?: Row[];
   activity_objectives?: Row[];
   assessment_objectives?: Row[];
   ai_generations?: Row[];
@@ -61,6 +62,7 @@ export function createMockSupabaseClient(
     learning_pathway_items: initial.learning_pathway_items
       ? [...initial.learning_pathway_items]
       : undefined,
+    activities: initial.activities ? [...initial.activities] : undefined,
     activity_objectives: initial.activity_objectives
       ? [...initial.activity_objectives]
       : undefined,
@@ -122,6 +124,21 @@ export function createMockSupabaseClient(
             (r) =>
               r.module_id === payload?.module_id &&
               r.section_type === payload?.section_type
+          );
+          if (duplicate) {
+            return {
+              data: null,
+              count: null,
+              error: { code: "23505", message: "duplicate key value" },
+            };
+          }
+        }
+        // Simulasikan unique (activity_id, learning_objective_id) pada activity_objectives
+        if (tableName === "activity_objectives") {
+          const duplicate = table.some(
+            (r) =>
+              r.activity_id === payload?.activity_id &&
+              r.learning_objective_id === payload?.learning_objective_id
           );
           if (duplicate) {
             return {
